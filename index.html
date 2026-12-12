@@ -140,12 +140,14 @@ section{padding:110px var(--pad)}
 .contact-info dl{display:grid;gap:18px;font-size:16px}
 .contact-info dt{display:inline;font-weight:800;letter-spacing:.08em;margin-right:16px}
 .contact-info dd{display:inline;color:#ddd}
-form.contact{display:grid;gap:22px}
+form.contact{display:grid;gap:22px;width:70%;justify-self:center}
 form.contact label{font-size:13px;font-weight:700;letter-spacing:.12em}
 form.contact label i{color:#ff3b30;font-style:normal}
-form.contact input,form.contact textarea{width:100%;margin-top:10px;background:#d9d9d9;border:0;border-radius:999px;padding:16px 22px;font:inherit;color:#111}
+form.contact input,form.contact textarea{width:100%;margin-top:10px;background:#c9c9c9;border:0;border-radius:999px;padding:16px 22px;font:inherit;color:#111}
 form.contact textarea{border-radius:22px;min-height:150px;resize:vertical}
-form.contact button{background:#fff;color:#000;border:0;border-radius:999px;padding:17px;font:inherit;font-weight:800;letter-spacing:.18em;cursor:pointer}
+form.contact button{background:#bcbcbc;color:#000;transition:background .2s}
+form.contact button:hover{background:#a8a8a8}
+form.contact button:disabled{cursor:wait}border:0;border-radius:999px;padding:17px;font:inherit;font-weight:800;letter-spacing:.18em;cursor:pointer}
 @media(max-width:900px){.contact-wrap{grid-template-columns:1fr}}
 /* CONTACT office location (Amberin-style map block) */
 .office-map{margin-top:clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(280px,.85fr) 1.6fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#0a0a0a}
@@ -306,6 +308,11 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
 .office-map-link:focus-visible{outline:2px solid #03c75a;outline-offset:-2px}
 /* 웹페이지 전체 사이즈 70%로 축소 */
 html{zoom:.7}
+
+/* 전체 영어 E/e 스펠링 연두색 (히어로 E와 같은 accent) */
+.e-lime{color:var(--accent)}
+.e-lime::selection{background:var(--accent);color:#000}
+.filters button.on .e-lime,#overlay .lang-row button.on .e-lime,.office-map-actions a:first-child .e-lime{color:#000}
 </style>
 </head>
 <body>
@@ -920,6 +927,86 @@ fetch('https://map.pstatic.net/nrb/styles/basic@2x.json?fmt=jpg&mt=bg.ol.lko.sw.
   .then(function(r){return r.json();})
   .then(function(j){if(j&&j.version&&j.version!==version){version=j.version;render();}})
   .catch(function(){});
+})();
+</script>
+
+<script>
+/* 전체 내용의 영어 E/e를 히어로 E와 같은 연두색(--accent)으로 표시.
+   원본 텍스트 노드는 그대로 두고 뒤에 조각을 삽입하므로,
+   언어 전환(i18n)이 원본 노드를 갱신하면 삽입 조각을 정리하고 다시 나눈다. */
+(function(){
+  var inserted=[];
+  var applying=false;
+  var observer=null;
+  function cleanup(){
+    inserted.forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
+    inserted=[];
+  }
+  function skip(node){
+    var p=node.parentElement;
+    while(p){
+      var tag=p.tagName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT'||tag==='TEXTAREA'||
+         tag==='SELECT'||tag==='OPTION'||tag==='INPUT'||tag==='svg'||tag==='SVG') return true;
+      if(p.classList && p.classList.contains('e-lime')) return true;
+      p=p.parentElement;
+    }
+    return false;
+  }
+  function apply(){
+    if(applying || !document.body) return;
+    applying=true;
+    if(observer) observer.disconnect();
+    try{
+      cleanup();
+      var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+        acceptNode:function(n){
+          if(!/[Ee]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+          if(skip(n)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes=[];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        if(!node.parentNode) return;
+        var parts=node.nodeValue.split(/([Ee])/g);
+        if(parts.length<2) return;
+        node.nodeValue=parts[0];
+        var ref=node;
+        for(var i=1;i<parts.length;i++){
+          var part=parts[i];
+          if(part==='') continue;
+          var newNode;
+          if(part==='E'||part==='e'){
+            newNode=document.createElement('span');
+            newNode.className='e-lime';
+            newNode.textContent=part;
+          }else{
+            newNode=document.createTextNode(part);
+          }
+          ref.parentNode.insertBefore(newNode,ref.nextSibling);
+          inserted.push(newNode);
+          ref=newNode;
+        }
+      });
+    }finally{
+      applying=false;
+      if(observer) observer.observe(document.body,{childList:true,characterData:true,subtree:true});
+    }
+  }
+  if(window.MutationObserver){
+    observer=new MutationObserver(function(mutations){
+      var relevant=mutations.some(function(m){
+        var el=(m.target.nodeType===1)?m.target:m.target.parentElement;
+        if(el && el.closest && el.closest('.nm-tiles')) return false;
+        return true;
+      });
+      if(relevant) apply();
+    });
+  }
+  window.__applyELime=apply;
+  apply();
 })();
 </script>
 </body>
