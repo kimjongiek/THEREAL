@@ -269,6 +269,13 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
 #overlay .lang-row button[data-lang="en"]{font-family:"Space Grotesk","Archivo",sans-serif}
 #overlay .lang-row button[data-lang="ja"]{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
 #overlay .lang-row button[data-lang="zh"]{font-family:"Noto Sans SC",sans-serif}
+
+/* 네이버 지도 패널 (클릭 시 네이버 지도에서 주소 열기) */
+.office-map-link{cursor:pointer;text-decoration:none}
+.office-map-link:hover .office-pin b{background:#03c75a;color:#fff}
+.office-map-link:focus-visible{outline:2px solid #03c75a;outline-offset:-2px}
+/* 웹페이지 전체 사이즈 70%로 축소 */
+html{zoom:.7}
 </style>
 </head>
 <body>
@@ -564,13 +571,18 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
         <h3>THE REALITY</h3>
         <address>서울특별시 은평구 은평로8길 44-5</address>
         <div class="office-map-actions">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5" target="_blank" rel="noopener">지도에서 보기</a>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5" target="_blank" rel="noopener">길찾기</a>
+          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5" target="_blank" rel="noopener">지도에서 보기</a>
+          <a href="https://map.naver.com/index.nhn?menu=route&amp;pathType=0&amp;etext=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5" target="_blank" rel="noopener">길찾기</a>
         </div>
       </div>
-      <div class="office-map-panel">
-        <iframe title="THE REALITY location map" src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
+      <a class="office-map-panel office-map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%9D%80%ED%8F%89%EA%B5%AC%20%EC%9D%80%ED%8F%89%EB%A1%9C8%EA%B8%B8%2044-5" target="_blank" rel="noopener" aria-label="네이버 지도에서 서울특별시 은평구 은평로8길 44-5 보기">
+        <span class="office-pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#03c75a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <b>지도에서 보기</b>
+          <span>서울특별시 은평구 은평로8길 44-5</span>
+          <span>NAVER MAP</span>
+        </span>
+      </a>
     </div>
   </section>
 
