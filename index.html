@@ -137,8 +137,15 @@ form.contact button{background:#fff;color:#000;border:0;border-radius:999px;padd
 footer{border-top:1px solid var(--line);padding:64px var(--pad) 44px}
 footer .big{font-size:clamp(30px,6vw,68px);font-weight:800;line-height:1.1;text-transform:uppercase}
 footer a.mail{color:var(--accent)}
-footer .row{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px 34px;color:var(--muted);font-size:13px;letter-spacing:.06em}
+footer .row{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;color:var(--muted);font-size:13px;letter-spacing:.06em}
 footer .row a:hover{color:#fff}
+/* footer blog / SNS logo links */
+.social-row{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px}
+.social-link{display:flex;flex-direction:column;align-items:center;gap:9px;width:92px;padding:16px 6px 13px;border:1px solid var(--line);border-radius:18px;background:#0a0a0a;color:#ddd;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;transition:transform .2s,border-color .2s,color .2s}
+.social-link:hover,.social-link:focus-visible{transform:translateY(-3px);border-color:var(--accent);color:#fff;outline:none}
+.social-link svg{width:44px;height:44px;display:block;flex:none}
+@media(max-width:640px){.social-link{width:calc(33.333% - 10px)}}
+@media (prefers-reduced-motion:reduce){.social-link{transition:none}.social-link:hover{transform:none}}
 .copy{margin-top:26px;color:#666;font-size:12px;letter-spacing:.08em}
 
 /* reveal */
@@ -499,13 +506,33 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
   <div class="row">
     <span>김종익 (JK) · CEO / Creative Director</span>
     <a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a>
-    <a href="https://blog.naver.com/jigoo2000" target="_blank" rel="noopener">BLOG</a>
-    <a href="https://www.youtube.com/@딸바라기네" target="_blank" rel="noopener">YOUTUBE</a>
-    <a href="https://www.instagram.com/kim_chong_kook/" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.threads.com/@kim_chong_kook" target="_blank" rel="noopener">THREADS</a>
-    <a href="https://www.facebook.com/kimjongiek" target="_blank" rel="noopener">FACEBOOK</a>
-    <a href="https://www.linkedin.com/in/jigoo2000/" target="_blank" rel="noopener">LINKEDIN</a>
   </div>
+  <nav class="social-row" aria-label="블로그와 SNS">
+    <a class="social-link" href="https://blog.naver.com/jigoo2000" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#03C75A"/><path d="M14 35V13h6.4L28 24.6V13h6v22h-6.4L20 23.4V35z" fill="#fff"/></svg>
+      <span>NAVER BLOG</span>
+    </a>
+    <a class="social-link" href="https://www.youtube.com/@딸바라기네" target="_blank" rel="noopener" aria-label="YouTube 딸바라기네" title="YouTube 딸바라기네">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect x="3" y="10" width="42" height="28" rx="8" fill="#FF0033"/><path d="M20 17.5v13l11-6.5z" fill="#fff"/></svg>
+      <span>YOUTUBE</span>
+    </a>
+    <a class="social-link" href="https://www.instagram.com/kim_chong_kook/" target="_blank" rel="noopener" aria-label="Instagram @kim_chong_kook" title="Instagram @kim_chong_kook">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#igGrad)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.5" cy="15.5" r="2.2" fill="#fff"/></svg>
+      <span>INSTAGRAM</span>
+    </a>
+    <a class="social-link" href="https://www.threads.com/@kim_chong_kook" target="_blank" rel="noopener" aria-label="Threads @kim_chong_kook" title="Threads @kim_chong_kook">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#000" stroke="#444"/><text x="24" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">@</text></svg>
+      <span>THREADS</span>
+    </a>
+    <a class="social-link" href="https://www.facebook.com/kimjongiek" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path d="M29.5 42V27h5l.8-6h-5.8v-3.8c0-1.7.5-2.9 3-2.9h3V8.9c-.5-.1-2.3-.2-4.4-.2-4.3 0-7.3 2.6-7.3 7.5V21h-4.9v6h4.9v15z" fill="#fff"/></svg>
+      <span>FACEBOOK</span>
+    </a>
+    <a class="social-link" href="https://www.linkedin.com/in/jigoo2000/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0A66C2"/><circle cx="14" cy="14" r="4" fill="#fff"/><path d="M10.5 20h7v18h-7zM20 20h6.7v2.6h.1c.9-1.8 3.2-3.6 6.6-3.6 7 0 8.3 4.6 8.3 10.6V38h-7v-7.4c0-1.8 0-4.1-2.5-4.1s-2.9 2-2.9 4V38H20z" fill="#fff"/></svg>
+      <span>LINKEDIN</span>
+    </a>
+  </nav>
   <p class="copy">© THE REALITY. All Rights Reserved.</p>
 </footer>
 
