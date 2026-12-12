@@ -132,10 +132,16 @@ form.contact button{background:#fff;color:#000;border:0;border-radius:999px;padd
 /* partners + footer */
 .partners{padding-top:0}
 .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.partner-grid div{background:#050505;padding:38px 18px;text-align:center;font-weight:800;letter-spacing:.1em;font-size:17px;color:#e8e8e8}
-.partner-grid div small{display:block;margin-top:8px;font-weight:600;letter-spacing:.14em;font-size:11px;color:var(--muted)}
-.partner-grid img{height:56px;max-width:150px;object-fit:contain;background:#fff;border-radius:12px;padding:8px 14px;margin:0 auto 14px;display:block}
+/* partner logos: gray by default, white/full-color on hover (like viv-technologies.com/aboutus) */
+.partner-grid div{background:#050505;padding:38px 18px;text-align:center;font-weight:800;letter-spacing:.1em;font-size:17px;color:#7d7d7d;transition:color .35s ease,background .35s ease}
+.partner-grid div small{display:block;margin-top:8px;font-weight:600;letter-spacing:.14em;font-size:11px;color:#555;transition:color .35s ease}
+.partner-grid img{height:56px;max-width:150px;object-fit:contain;background:#cfcfcf;border-radius:12px;padding:8px 14px;margin:0 auto 14px;display:block;filter:grayscale(1);opacity:.38;transition:filter .35s ease,opacity .35s ease,background .35s ease,transform .35s ease}
 .partner-grid img.logo-real{height:64px;max-width:min(230px,100%);width:auto}
+.partner-grid div:hover,.partner-grid div:active,.partner-grid div:focus-within{color:#fff;background:#0b0b0b}
+.partner-grid div:hover small,.partner-grid div:active small,.partner-grid div:focus-within small{color:#bdbdbd}
+.partner-grid div:hover img,.partner-grid div:active img,.partner-grid div:focus-within img{filter:grayscale(0);opacity:1;background:#fff;transform:translateY(-2px)}
+@media(hover:none){.partner-grid img{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.partner-grid div,.partner-grid div small,.partner-grid img{transition:none}.partner-grid div:hover img{transform:none}}
 footer{border-top:1px solid var(--line);padding:64px var(--pad) 44px}
 footer .big{font-size:clamp(30px,6vw,68px);font-weight:800;line-height:1.1;text-transform:uppercase}
 footer a.mail{color:var(--accent)}
