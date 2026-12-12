@@ -17,10 +17,15 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#000}
 
 /* ---------- header : logo left, menu right (PC) ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);background:linear-gradient(#000d,#0000)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--pad);background:#000}
 .logo{font-weight:800;letter-spacing:.14em;font-size:18px;white-space:nowrap}
 .logo em{font-style:normal;color:var(--accent)}
-nav.pc{display:flex;gap:34px;font-size:13px;font-weight:700;letter-spacing:.12em}
+nav.pc{display:flex;gap:clamp(28px,5vw,76px);font-size:15px;font-weight:700;letter-spacing:.08em;margin-left:auto;margin-right:clamp(20px,6vw,110px)}
+nav.pc .item{position:relative;padding:10px 0}
+nav.pc .drop{position:absolute;top:100%;left:-22px;min-width:250px;background:#000;padding:18px 22px 24px;display:none;flex-direction:column;gap:22px;font-size:15px;letter-spacing:.02em}
+nav.pc .item:hover .drop,nav.pc .item:focus-within .drop{display:flex}
+nav.pc .drop a{opacity:.92;padding:0;border:0}
+nav.pc .drop a:hover{color:var(--accent)}
 nav.pc a{opacity:.85;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
 nav.pc a:hover{opacity:1;border-color:var(--accent)}
 .lang{font-size:12px;color:var(--muted);letter-spacing:.1em;white-space:nowrap}
@@ -29,7 +34,10 @@ nav.pc a:hover{opacity:1;border-color:var(--accent)}
 /* ---------- mobile MENU overlay ---------- */
 #overlay{position:fixed;inset:0;z-index:60;background:#000f2;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;pointer-events:none;transition:opacity .3s}
 #overlay.open{opacity:1;pointer-events:auto}
-#overlay a.big{display:block;font-size:clamp(34px,9vw,64px);font-weight:800;letter-spacing:.02em;line-height:1.25;padding:6px 0;border-bottom:1px solid var(--line)}
+#overlay{overflow-y:auto;justify-content:flex-start;padding-top:96px;padding-bottom:48px}
+#overlay a.big{display:block;font-size:clamp(30px,8vw,52px);font-weight:800;letter-spacing:.02em;line-height:1.25;padding:10px 0 4px}
+#overlay .subs{display:flex;flex-wrap:wrap;gap:8px 22px;padding:4px 0 14px;border-bottom:1px solid var(--line);color:#ddd;font-size:14px;font-weight:600}
+#overlay .subs a:hover{color:var(--accent)}
 #overlay a.big:active{color:var(--accent)}
 #closeBtn{position:absolute;top:18px;right:var(--pad);background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;letter-spacing:.18em;cursor:pointer;padding:8px 0}
 #overlay .sub{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.9;letter-spacing:.06em}
@@ -87,6 +95,29 @@ section{padding:110px var(--pad)}
 .work .yr{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.14em}
 .empty{display:none;color:var(--muted);padding:40px 4px;font-size:15px}
 
+/* NEWS / CAREERS / CONTACT */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px}
+.news-card .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#1c1c1c,#0d1403);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;margin-bottom:24px}
+.news-card .thumb b{font-size:28px;line-height:1.35;text-transform:uppercase}
+.news-card h3{font-size:20px;line-height:1.5;margin-bottom:10px}
+.news-card p{color:#bdbdbd;line-height:1.8;font-size:15px}
+.news-card .date{color:var(--muted);font-size:12px;letter-spacing:.16em;margin-top:14px}
+.careers-box{max-width:900px}
+.careers-box h3{font-size:clamp(24px,3.4vw,38px);line-height:1.4;margin-bottom:20px}
+.careers-box p{color:#cfcfcf;line-height:1.9;font-size:16px;margin-bottom:14px}
+.pill{display:inline-block;background:#fff;color:#000;border-radius:999px;padding:16px 34px;font-weight:700;margin:18px 12px 0 0}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
+.contact-info p{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.55;margin-bottom:42px}
+.contact-info dl{display:grid;gap:18px;font-size:16px}
+.contact-info dt{display:inline;font-weight:800;letter-spacing:.08em;margin-right:16px}
+.contact-info dd{display:inline;color:#ddd}
+form.contact{display:grid;gap:22px}
+form.contact label{font-size:13px;font-weight:700;letter-spacing:.12em}
+form.contact label i{color:#ff3b30;font-style:normal}
+form.contact input,form.contact textarea{width:100%;margin-top:10px;background:#d9d9d9;border:0;border-radius:999px;padding:16px 22px;font:inherit;color:#111}
+form.contact textarea{border-radius:22px;min-height:150px;resize:vertical}
+form.contact button{background:#fff;color:#000;border:0;border-radius:999px;padding:17px;font:inherit;font-weight:800;letter-spacing:.18em;cursor:pointer}
+@media(max-width:900px){.contact-wrap{grid-template-columns:1fr}}
 /* partners + footer */
 .partners{padding-top:0}
 .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -124,24 +155,27 @@ footer .row a:hover{color:#fff}
 <header>
   <a class="logo" href="#top">THE <em>REALITY</em></a>
   <nav class="pc" aria-label="주 메뉴">
-    <a href="#what-we-do">WHAT WE DO</a>
-    <a href="#our-studios">OUR STUDIOS</a>
-    <a href="#our-story">OUR STORY</a>
-    <a href="#works">WORKS</a>
-    <a href="#music-content">MUSIC CONTENT</a>
+    <div class="item"><a href="#our-story">ABOUT</a><div class="drop">
+      <a href="#our-story">OUR STORY</a><a href="#what-we-do">WHAT WE DO</a><a href="#our-studios">OUR STUDIOS</a></div></div>
+    <div class="item"><a href="#works">WORKS</a><div class="drop">
+      <a href="#works" data-work-filter="all">Works</a><a href="#works" data-work-filter="film">FILM/TV Series</a><a href="#works" data-work-filter="commercial">COMMERCIAL</a><a href="#works" data-work-filter="event">EVENT/CONFERENCE</a><a href="#works" data-work-filter="music">MUSIC CONTENT</a><a href="#works" data-work-filter="live">LIVE SHOW</a><a href="#works" data-work-filter="photo">PHOTOGRAPHY</a><a href="#works" data-work-filter="tv">TV SHOW</a></div></div>
+    <div class="item"><a href="#news">NEWS</a></div>
+    <div class="item"><a href="#careers">CAREERS</a></div>
+    <div class="item"><a href="#contact">CONTACT</a></div>
   </nav>
-  <span class="lang">한국어 · English</span>
+  <span class="lang">🌐 한국어 ▾</span>
   <button id="menuBtn" aria-haspopup="true" aria-controls="overlay">MENU</button>
 </header>
 
 <div id="overlay" role="dialog" aria-label="메뉴">
   <button id="closeBtn">닫기 ✕</button>
-  <a class="big" href="#what-we-do">WHAT WE DO</a>
-  <a class="big" href="#our-studios">OUR STUDIOS</a>
-  <a class="big" href="#our-story">OUR STORY</a>
+  <a class="big" href="#our-story">ABOUT</a>
+  <div class="subs"><a href="#our-story">OUR STORY</a><a href="#what-we-do">WHAT WE DO</a><a href="#our-studios">OUR STUDIOS</a></div>
   <a class="big" href="#works">WORKS</a>
-  <a class="big" href="#music-content">MUSIC CONTENT</a>
-  <a class="big" href="#partners">PARTNERS</a>
+  <div class="subs"><a href="#works" data-work-filter="all">Works</a><a href="#works" data-work-filter="film">FILM/TV Series</a><a href="#works" data-work-filter="commercial">COMMERCIAL</a><a href="#works" data-work-filter="event">EVENT/CONFERENCE</a><a href="#works" data-work-filter="music">MUSIC CONTENT</a><a href="#works" data-work-filter="live">LIVE SHOW</a><a href="#works" data-work-filter="photo">PHOTOGRAPHY</a><a href="#works" data-work-filter="tv">TV SHOW</a></div>
+  <a class="big" href="#news">NEWS</a><div class="subs"><a href="#news">NEWS &amp; EVENT</a></div>
+  <a class="big" href="#careers">CAREERS</a><div class="subs"><a href="#careers">Recruitment</a></div>
+  <a class="big" href="#contact">CONTACT</a><div class="subs"><a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a></div>
   <p class="sub">THE REALITY · 김종익(JK)<br>XR · AR · 가상제작 · 방송 카메라 트래킹<br><a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a></p>
 </div>
 
@@ -209,19 +243,18 @@ footer .row a:hover{color:#fff}
     <div class="sec-head rv"><h2>WORKS<small>LATEST</small></h2><a class="more" href="https://www.youtube.com/@딸바라기네" target="_blank" rel="noopener">YOUTUBE →</a></div>
 
     <div class="filters" role="tablist" aria-label="작업 카테고리">
-      <button class="on" data-f="all">전체</button>
-      <button data-f="edu">교육</button>
-      <button data-f="univ">대학</button>
-      <button data-f="studio">스튜디오</button>
-      <button data-f="stage">공연</button>
-      <button data-f="film">영화</button>
-      <button data-f="election">선거방송</button>
-      <button data-f="broadcast">방송사 AR</button>
-      <button data-f="docu">휴먼다큐</button>
+      <button class="on" data-f="all">Works</button>
+      <button data-f="film">FILM/TV Series</button>
+      <button data-f="commercial">COMMERCIAL</button>
+      <button data-f="event">EVENT/CONFERENCE</button>
+      <button data-f="music">MUSIC CONTENT</button>
+      <button data-f="live">LIVE SHOW</button>
+      <button data-f="photo">PHOTOGRAPHY</button>
+      <button data-f="tv">TV SHOW</button>
     </div>
 
     <div class="works" id="workGrid">
-      <article class="work rv" data-cat="studio broadcast">
+      <article class="work rv" data-cat="event tv">
         <iframe src="https://www.youtube.com/embed/QywUVh5ycwE" title="4축 3D·AR 시네스파이더캠 라이브 시스템 세미나 현장" loading="lazy" allowfullscreen></iframe>
         <div class="body"><p class="cats">스튜디오 · 방송사 AR</p>
           <h3>대한민국 영상 산업의 새로운 시선 — 4축 3D·AR 시네스파이더캠 라이브 시스템 세미나 현장</h3>
@@ -229,7 +262,7 @@ footer .row a:hover{color:#fff}
           <p class="yr">2025 · CINESPIDER</p></div>
       </article>
 
-      <article class="work rv" data-cat="edu univ studio">
+      <article class="work rv" data-cat="event">
         <div class="thumb"><b>University<br>XR Studio</b></div>
         <div class="body"><p class="cats">교육 · 대학 · 스튜디오</p>
           <h3>대학 XR 스튜디오</h3>
@@ -237,7 +270,7 @@ footer .row a:hover{color:#fff}
           <p class="yr">2024 – 2025</p></div>
       </article>
 
-      <article class="work rv" data-cat="election broadcast studio">
+      <article class="work rv" data-cat="tv">
         <div class="thumb"><b>Election<br>Virtual Studio</b></div>
         <div class="body"><p class="cats">선거방송 · 방송사 AR · 스튜디오</p>
           <h3>총선 SBS·KBS Vizrt 버추얼 스튜디오 지원</h3>
@@ -245,7 +278,7 @@ footer .row a:hover{color:#fff}
           <p class="yr">2010 · KBS · SBS</p></div>
       </article>
 
-      <article class="work rv" data-cat="broadcast">
+      <article class="work rv" data-cat="tv">
         <div class="thumb"><b>SBS Viz<br>Weather System</b></div>
         <div class="body"><p class="cats">방송사 AR</p>
           <h3>SBS Vizrt Viz Weather System 점검·지원</h3>
@@ -253,7 +286,7 @@ footer .row a:hover{color:#fff}
           <p class="yr">2010 – 2011 · SBS</p></div>
       </article>
 
-      <article class="work rv" data-cat="stage">
+      <article class="work rv" data-cat="music live">
         <div class="thumb"><b>Concert · Awards<br>eSports XR</b></div>
         <div class="body"><p class="cats">공연</p>
           <h3>콘서트 · 시상식 · e스포츠 XR 무대</h3>
@@ -261,7 +294,7 @@ footer .row a:hover{color:#fff}
           <p class="yr">2020 – 2024</p></div>
       </article>
 
-      <article class="work rv" data-cat="studio broadcast">
+      <article class="work rv" data-cat="film tv">
         <div class="thumb"><b>Broadcast<br>Camera Tracking</b></div>
         <div class="body"><p class="cats">스튜디오 · 방송사 AR</p>
           <h3>방송 카메라 트래킹 — stYpe · Mo-Sys</h3>
@@ -269,11 +302,11 @@ footer .row a:hover{color:#fff}
           <p class="yr">2009 – 현재</p></div>
       </article>
 
-      <article class="work rv" data-cat="broadcast studio"><div class="thumb"><b>MBC 선택 2025<br>CINESPIDER</b></div><div class="body"><p class="cats">선거방송 · 방송사 AR</p><h3>MBC ‘선택 2025’ 시네스파이더캠</h3><p>파일럿 이준영, 카메라 오퍼레이터 이현수, 시스템 엔지니어 윤승현, 수퍼바이저 손형진 등 크레딧이 확인된 4축 3D·AR 와이어캠 운용 기록.</p><p class="yr">2025 · MBC · CINESPIDER</p></div></article>
-      <article class="work rv" data-cat="broadcast"><div class="thumb"><b>한국경제TV<br>VizRT CG</b></div><div class="body"><p class="cats">방송사 AR</p><h3>한국경제TV(WOWTV) 주식 VizRT CG·자막기 제작 지원</h3><p>2011년 4월~8월, VizRT 시스템 H/W·S/W 운영기술 담당.</p><p class="yr">2011 · 한국경제TV</p></div></article>
-      <article class="work rv" data-cat="broadcast studio"><div class="thumb"><b>SeaChange<br>Video Server</b></div><div class="body"><p class="cats">방송사 AR · 스튜디오</p><h3>SeaChange 비디오 서버 운영관리·A/S 기술 지원</h3><p>KBSn·CJ-Powercast·목동KT·Onmedia 등 방송국 비디오 서버 점검과 운영 기술 지원 (2011.04–2012.03).</p><p class="yr">2011 – 2012</p></div></article>
-      <article class="work rv" data-cat="film studio edu"><div class="thumb"><b>Busan Film<br>Commission VR</b></div><div class="body"><p class="cats">영화 · 스튜디오 · 교육</p><h3>부산영상위원회 BFC VR 크레인 장비 기술 지원</h3><p>General Lifts 장비와 RealTime VR Previz 도입 관련 커뮤니케이션·기술 지원 (2012.04–2012.09).</p><p class="yr">2012 · 부산영상위원회</p></div></article>
-      <article class="work rv" data-cat="edu univ"><div class="thumb"><b>AR·XR × AI<br>Physical AI</b></div><div class="body"><p class="cats">교육 · 대학</p><h3>AR·XR 방송과 AI의 협업, 그리고 피지컬 AI까지</h3><p>동양미래대 현장에서 본 미래를 기록한 블로그 글. <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p><p class="yr">2026 · BLOG</p></div></article>
+      <article class="work rv" data-cat="tv"><div class="thumb"><b>MBC 선택 2025<br>CINESPIDER</b></div><div class="body"><p class="cats">선거방송 · 방송사 AR</p><h3>MBC ‘선택 2025’ 시네스파이더캠</h3><p>파일럿 이준영, 카메라 오퍼레이터 이현수, 시스템 엔지니어 윤승현, 수퍼바이저 손형진 등 크레딧이 확인된 4축 3D·AR 와이어캠 운용 기록.</p><p class="yr">2025 · MBC · CINESPIDER</p></div></article>
+      <article class="work rv" data-cat="tv"><div class="thumb"><b>한국경제TV<br>VizRT CG</b></div><div class="body"><p class="cats">방송사 AR</p><h3>한국경제TV(WOWTV) 주식 VizRT CG·자막기 제작 지원</h3><p>2011년 4월~8월, VizRT 시스템 H/W·S/W 운영기술 담당.</p><p class="yr">2011 · 한국경제TV</p></div></article>
+      <article class="work rv" data-cat="tv"><div class="thumb"><b>SeaChange<br>Video Server</b></div><div class="body"><p class="cats">방송사 AR · 스튜디오</p><h3>SeaChange 비디오 서버 운영관리·A/S 기술 지원</h3><p>KBSn·CJ-Powercast·목동KT·Onmedia 등 방송국 비디오 서버 점검과 운영 기술 지원 (2011.04–2012.03).</p><p class="yr">2011 – 2012</p></div></article>
+      <article class="work rv" data-cat="film"><div class="thumb"><b>Busan Film<br>Commission VR</b></div><div class="body"><p class="cats">영화 · 스튜디오 · 교육</p><h3>부산영상위원회 BFC VR 크레인 장비 기술 지원</h3><p>General Lifts 장비와 RealTime VR Previz 도입 관련 커뮤니케이션·기술 지원 (2012.04–2012.09).</p><p class="yr">2012 · 부산영상위원회</p></div></article>
+      <article class="work rv" data-cat="event"><div class="thumb"><b>AR·XR × AI<br>Physical AI</b></div><div class="body"><p class="cats">교육 · 대학</p><h3>AR·XR 방송과 AI의 협업, 그리고 피지컬 AI까지</h3><p>동양미래대 현장에서 본 미래를 기록한 블로그 글. <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p><p class="yr">2026 · BLOG</p></div></article>
     </div>
     <p class="empty" id="workEmpty">이 카테고리의 작업 자료는 정리 중입니다. 확인된 프로젝트만 이곳에 올립니다.</p>
   </section>
@@ -291,6 +324,59 @@ footer .row a:hover{color:#fff}
         <p>연말 시상식 등 방송 무대의 실시간 AR·XR 그래픽과 카메라 트래킹 연동.</p></div>
       <div class="card rv"><span class="tag">ESPORTS</span><h3>e스포츠 중계</h3>
         <p>대형 e스포츠 리그 오프닝과 경기 중계용 실시간 데이터 연동형 AR 그래픽 파이프라인.</p></div>
+    </div>
+  </section>
+
+  <!-- NEWS & EVENT -->
+  <section id="news">
+    <div class="sec-head rv"><h2>NEWS &amp; EVENT</h2></div>
+    <p class="lead rv">THE REALITY의 다양한 소식을 확인해 보세요.</p>
+    <div class="news-grid">
+      <article class="news-card rv"><div class="thumb"><b>CineSpider<br>Seminar</b></div>
+        <h3>4축 3D·AR 시네스파이더캠 라이브 시스템 세미나 현장</h3>
+        <p>방송과 스포츠 중계에 활용되는 4축 촬영 시스템의 국내 도입 사례와 실제 운용 경험을 공유한 세미나 기록입니다.</p>
+        <p class="date">2025 · <a href="https://youtu.be/QywUVh5ycwE" target="_blank" rel="noopener">영상 보기 →</a></p></article>
+      <article class="news-card rv"><div class="thumb"><b>MBC<br>선택 2025</b></div>
+        <h3>MBC ‘선택 2025’ 시네스파이더캠 운용</h3>
+        <p>선거방송 현장에서 4축 3D·AR 와이어캠 시스템이 운용된 기록입니다.</p>
+        <p class="date">2025 · MBC · CINESPIDER</p></article>
+      <article class="news-card rv"><div class="thumb"><b>AR·XR × AI<br>Physical AI</b></div>
+        <h3>AR·XR 방송과 AI의 협업, 그리고 피지컬 AI까지</h3>
+        <p>동양미래대 현장에서 본 AR·XR 방송과 AI 협업의 미래를 블로그에 기록했습니다.</p>
+        <p class="date">2026 · <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p></article>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers">
+    <div class="sec-head rv"><h2>CAREERS<small>Recruitment</small></h2></div>
+    <div class="careers-box rv">
+      <h3>THE REALITY와 함께할 협업 제안을 기다립니다.</h3>
+      <p>XR·AR 스튜디오, 가상제작, 방송 카메라 트래킹 현장에서 함께할 프로젝트와 기술 협업 제안을 이메일로 보내주세요.</p>
+      <p>접수방법 · 제안서와 포트폴리오를 <a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a>으로 보내주시기 바랍니다.</p>
+      <p>파일명 · “[THE REALITY]협업분야_이름”으로 저장하여 메일로 보내주시기 바랍니다.</p>
+      <a class="pill" href="mailto:kimjongik@kakao.com?subject=%5BTHE%20REALITY%5D%20협업%20제안">이메일로 제안하기</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-info rv">
+        <div class="sec-head"><h2>CONTACT</h2></div>
+        <p>THE REALITY와 함께 원하는 세상을 만들어보세요.</p>
+        <dl>
+          <div><dt>E-MAIL.</dt><dd><a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a></dd></div>
+          <div><dt>NAME.</dt><dd>김종익 (JK) · CEO / Creative Director</dd></div>
+          <div><dt>FIELD.</dt><dd>XR · AR · 가상제작 · 방송 카메라 트래킹</dd></div>
+        </dl>
+      </div>
+      <form class="contact rv" id="contactForm">
+        <label>NAME <i>•</i><input name="name" required autocomplete="name"></label>
+        <label>E-MAIL <i>•</i><input name="email" type="email" required autocomplete="email"></label>
+        <label>MESSAGE <i>•</i><textarea name="message" required></textarea></label>
+        <button type="submit">SUBMIT</button>
+      </form>
     </div>
   </section>
 
@@ -348,6 +434,19 @@ btns.forEach(function(b){b.addEventListener('click',function(){
   });
   empty.style.display=shown?'none':'block';
 });});
+
+// 메뉴에서 WORKS 카테고리 바로 열기
+document.querySelectorAll('[data-work-filter]').forEach(function(a){a.addEventListener('click',function(){
+  var b=document.querySelector('.filters button[data-f="'+a.dataset.workFilter+'"]');if(b)b.click();
+});});
+
+// CONTACT: 메일 앱으로 문의 작성
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();
+  var f=new FormData(e.target);
+  var subject='[THE REALITY] 프로젝트 문의 - '+f.get('name');
+  var body='이름: '+f.get('name')+'\n이메일: '+f.get('email')+'\n\n'+f.get('message');
+  location.href='mailto:kimjongik@kakao.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
 
 // 스크롤 등장 애니메이션
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
