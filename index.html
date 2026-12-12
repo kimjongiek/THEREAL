@@ -591,8 +591,15 @@ html{zoom:.7}
         <label>NAME <i>•</i><input name="name" required autocomplete="name"></label>
         <label>E-MAIL <i>•</i><input name="email" type="email" required autocomplete="email"></label>
         <label>MESSAGE <i>•</i><textarea name="message" required></textarea></label>
-        <button type="submit">SUBMIT</button>
+        <button type="submit" id="contactSubmit">SUBMIT</button>
       </form>
+      <div id="mailPopup" role="dialog" aria-modal="true" aria-labelledby="mailPopupMsg" hidden style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+        <div style="background:#111;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:36px 40px;text-align:center;max-width:88vw;box-shadow:0 24px 60px rgba(0,0,0,.5)">
+          <div style="font-size:42px;line-height:1;margin-bottom:14px">✉️</div>
+          <p id="mailPopupMsg" style="margin:0 0 22px;font-size:20px;font-weight:700">메일을 보냈습니다.</p>
+          <button type="button" id="mailPopupClose" style="background:#c8ff3d;color:#000;border:0;border-radius:999px;padding:12px 34px;font-size:16px;font-weight:800;cursor:pointer">확인</button>
+        </div>
+      </div>
     </div>
   
     <div class="office-map rv">
@@ -711,14 +718,44 @@ document.querySelectorAll('[data-work-filter]').forEach(function(a){a.addEventLi
   var b=document.querySelector('.filters button[data-f="'+a.dataset.workFilter+'"]');if(b)b.click();
 });});
 
-// CONTACT: 메일 앱으로 문의 작성
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();
-  var f=new FormData(e.target);
-  var L=window.__lang||'ko';var T={ko:['프로젝트 문의','이름','이메일'],en:['Project Inquiry','Name','Email'],ja:['プロジェクトのお問い合わせ','名前','メール'],zh:['项目咨询','姓名','邮箱']}[L];var subject='[THE REALITY] '+T[0]+' - '+f.get('name');
-  var body=T[1]+': '+f.get('name')+'\n'+T[2]+': '+f.get('email')+'\n\n'+f.get('message');
-  location.href='mailto:kimjongik@kakao.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-});
-
+// CONTACT: 화면 전환 없이 바로 메일 전송 + 팝업
+(function(){
+  var form=document.getElementById('contactForm');
+  var btn=document.getElementById('contactSubmit');
+  var popup=document.getElementById('mailPopup');
+  var msg=document.getElementById('mailPopupMsg');
+  var closeBtn=document.getElementById('mailPopupClose');
+  function showPopup(text){ msg.textContent=text; popup.hidden=false; popup.style.display='flex'; closeBtn.focus(); }
+  function hidePopup(){ popup.hidden=true; popup.style.display='none'; }
+  closeBtn.addEventListener('click',hidePopup);
+  popup.addEventListener('click',function(e){ if(e.target===popup) hidePopup(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!popup.hidden) hidePopup(); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(form);
+    var L=window.__lang||'ko';
+    var T={
+      ko:{subject:'프로젝트 문의',sending:'보내는 중…',ok:'메일을 보냈습니다.',fail:'메일 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',close:'확인'},
+      en:{subject:'Project Inquiry',sending:'Sending…',ok:'Your email has been sent.',fail:'Failed to send. Please try again shortly.',close:'OK'},
+      ja:{subject:'プロジェクトのお問い合わせ',sending:'送信中…',ok:'メールを送信しました。',fail:'送信に失敗しました。しばらくしてから再度お試しください。',close:'確認'},
+      zh:{subject:'项目咨询',sending:'发送中…',ok:'邮件已发送。',fail:'发送失败，请稍后再试。',close:'确认'}
+    }[L];
+    var original=btn.textContent;
+    btn.disabled=true; btn.textContent=T.sending; btn.style.opacity='.6';
+    fetch('https://formsubmit.co/ajax/kimjongik@kakao.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:f.get('name'),email:f.get('email'),message:f.get('message'),_subject:'[THE REALITY] '+T.subject+' - '+f.get('name'),_template:'table',_captcha:'false'})
+    }).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok:r.ok,data:d}; }); })
+      .then(function(res){
+        var success=res.ok && (res.data.success===true || res.data.success==='true');
+        closeBtn.textContent=T.close;
+        if(success){ form.reset(); showPopup(T.ok); } else { showPopup(T.fail); }
+      })
+      .catch(function(){ closeBtn.textContent=T.close; showPopup(T.fail); })
+      .finally(function(){ btn.disabled=false; btn.textContent=original; btn.style.opacity=''; });
+  });
+})();
 // 스크롤 등장 애니메이션
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
