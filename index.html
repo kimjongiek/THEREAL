@@ -150,14 +150,19 @@ footer .big{font-size:clamp(30px,6vw,68px);font-weight:800;line-height:1.1;text-
 footer a.mail{color:var(--accent)}
 footer .row{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;color:var(--muted);font-size:13px;letter-spacing:.06em}
 footer .row a:hover{color:#fff}
-/* footer blog / SNS logo links */
-.social-row{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px}
-.social-link{display:flex;flex-direction:column;align-items:center;gap:9px;width:92px;padding:16px 6px 13px;border:1px solid var(--line);border-radius:18px;background:#0a0a0a;color:#ddd;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;transition:transform .2s,border-color .2s,color .2s}
-.social-link:hover,.social-link:focus-visible{transform:translateY(-3px);border-color:var(--accent);color:#fff;outline:none}
-.social-link svg{width:44px;height:44px;display:block;flex:none}
-@media(max-width:640px){.social-link{width:calc(33.333% - 10px)}}
-@media (prefers-reduced-motion:reduce){.social-link{transition:none}.social-link:hover{transform:none}}
-.copy{margin-top:26px;color:#666;font-size:12px;letter-spacing:.08em}
+/* footer blog / SNS logo links: small Follow Us icons aligned right */
+.footer-bottom{margin-top:52px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px 32px;flex-wrap:wrap}
+.copy{margin:0;color:#8a8a8a;font-size:13px;letter-spacing:.04em}
+.follow{margin-left:auto;text-align:right}
+.follow-label{display:block;margin-bottom:10px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.01em}
+.social-row{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.social-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid #333;border-radius:50%;background:transparent;color:#ddd;transition:transform .2s,border-color .2s,background .2s}
+.social-link span{display:none}
+.social-link:hover,.social-link:focus-visible{transform:translateY(-2px);border-color:#777;background:#111;outline:none}
+.social-link svg{width:23px;height:23px;display:block;flex:none;filter:grayscale(1);opacity:.72;transition:filter .2s,opacity .2s}
+.social-link:hover svg,.social-link:focus-visible svg{filter:grayscale(0);opacity:1}
+@media(max-width:640px){.footer-bottom{align-items:flex-start}.follow{width:100%}.social-link{width:38px;height:38px}.social-link svg{width:21px;height:21px}}
+@media (prefers-reduced-motion:reduce){.social-link,.social-link svg{transition:none}.social-link:hover{transform:none}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
@@ -542,7 +547,11 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
     <span>김종익 (JK) · CEO / Creative Director</span>
     <a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a>
   </div>
-  <nav class="social-row" aria-label="블로그와 SNS">
+  <div class="footer-bottom">
+    <p class="copy">© THE REALITY. All Rights Reserved.</p>
+    <div class="follow">
+      <span class="follow-label">Follow Us!</span>
+      <nav class="social-row" aria-label="블로그와 SNS">
     <a class="social-link" href="https://blog.naver.com/jigoo2000" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그">
       <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#03C75A"/><path d="M14 35V13h6.4L28 24.6V13h6v22h-6.4L20 23.4V35z" fill="#fff"/></svg>
       <span>NAVER BLOG</span>
@@ -567,8 +576,9 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
       <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#0A66C2"/><circle cx="14" cy="14" r="4" fill="#fff"/><path d="M10.5 20h7v18h-7zM20 20h6.7v2.6h.1c.9-1.8 3.2-3.6 6.6-3.6 7 0 8.3 4.6 8.3 10.6V38h-7v-7.4c0-1.8 0-4.1-2.5-4.1s-2.9 2-2.9 4V38H20z" fill="#fff"/></svg>
       <span>LINKEDIN</span>
     </a>
-  </nav>
-  <p class="copy">© THE REALITY. All Rights Reserved.</p>
+      </nav>
+    </div>
+  </div>
 </footer>
 
 <script>
