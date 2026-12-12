@@ -8,6 +8,9 @@
 <meta property="og:title" content="THE REALITY">
 <meta property="og:description" content="XR · AR · Virtual Production · Broadcast Camera Tracking">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Space+Grotesk:wght@500;700&family=ZCOOL+QingKe+HuangYou&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--panel:#111;--line:#2a2a2a;--text:#fff;--muted:#a8a8a8;--accent:#c8ff2e;--pad:5vw}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -164,6 +167,61 @@ footer .row a:hover{color:#fff}
 #overlay .lang-row button{background:none;border:1px solid var(--line);color:#ddd;border-radius:999px;padding:10px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 #overlay .lang-row button.on{background:var(--accent);border-color:var(--accent);color:#000}
 @media (max-width:900px){.lang{display:flex}.lang select{padding:6px 8px;font-size:11px}header{gap:12px}.logo{font-size:15px}}
+
+/* ---------- per-language graphic fonts : 한국어 / English / 日本語 / 中文 ---------- */
+/* 한국어 — 본문 Noto Sans KR, 대형 타이틀 Black Han Sans(포스터형), 메뉴 Noto Sans KR Bold */
+:root,html[lang^="ko"]{
+  --font-body:"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-display:"Black Han Sans","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --font-menu:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display-weight:400;--display-tracking:-.01em;--menu-tracking:.04em;--body-leading:1.8;
+}
+/* English — body Archivo, display Anton(condensed poster), menu Space Grotesk */
+html[lang^="en"]{
+  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Anton","Archivo",system-ui,sans-serif;
+  --font-menu:"Space Grotesk","Archivo",system-ui,sans-serif;
+  --display-weight:400;--display-tracking:.015em;--menu-tracking:.14em;--body-leading:1.7;
+}
+/* 日本語 — 本文 Noto Sans JP, 大見出し Zen Kaku Gothic New 900, メニュー Zen Kaku Gothic New */
+html[lang^="ja"]{
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --font-display:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  --font-menu:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  --display-weight:900;--display-tracking:.02em;--menu-tracking:.08em;--body-leading:1.95;
+}
+/* 中文 — 正文 Noto Sans SC, 大标题 ZCOOL QingKe HuangYou(海报体), 菜单 Noto Sans SC Bold */
+html[lang^="zh"]{
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-display:"ZCOOL QingKe HuangYou","Noto Sans SC","PingFang SC",sans-serif;
+  --font-menu:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --display-weight:400;--display-tracking:.06em;--menu-tracking:.1em;--body-leading:1.9;
+}
+body{font-family:var(--font-body);line-height:var(--body-leading)}
+html[lang^="ko"] body{word-break:keep-all}
+html[lang^="ja"] body{line-break:strict}
+html[lang^="zh"] body{word-break:normal}
+/* 상단 메뉴 · 로고 · 모바일 메뉴 */
+.logo,nav.pc,nav.pc .drop,#menuBtn,#closeBtn,.lang,.lang select,#overlay .subs,#overlay .lang-row button{font-family:var(--font-menu)}
+nav.pc{letter-spacing:var(--menu-tracking)}
+.logo{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:.12em}
+#overlay a.big{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking)}
+/* 대형 그래픽 타이틀 */
+.hero h1,.sec-head h2,.do-list li,footer .big,.news-card .thumb b{
+  font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking)}
+html[lang^="en"] .hero h1,html[lang^="en"] .sec-head h2{line-height:.95}
+html[lang^="ja"] .hero h1,html[lang^="zh"] .hero h1{line-height:1.08}
+html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lang^="zh"] .sec-head h2 small{font-family:var(--font-menu);letter-spacing:.18em}
+/* 카드 · 리스트 제목 */
+.card h3,.work h3,.news-card h3,.careers-box h3,.contact-info p,.partner-grid div{font-family:var(--font-menu)}
+.work .cats,.card .tag,.hero .kicker,.chip,.more,.filters button,.pill,form.contact label,form.contact button{font-family:var(--font-menu)}
+/* 본문 가독성: 언어별 행간 */
+.hero p,.lead,.card p,.work p,.news-card p,.careers-box p,.timeline div,.ref-grid figcaption{line-height:var(--body-leading)}
+/* 언어 선택 버튼은 각 언어 폰트로 표기 */
+#overlay .lang-row button[data-lang="ko"]{font-family:"Noto Sans KR",sans-serif}
+#overlay .lang-row button[data-lang="en"]{font-family:"Space Grotesk","Archivo",sans-serif}
+#overlay .lang-row button[data-lang="ja"]{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+#overlay .lang-row button[data-lang="zh"]{font-family:"Noto Sans SC",sans-serif}
 </style>
 </head>
 <body>
@@ -501,7 +559,7 @@ document.querySelectorAll('[alt],[title],[aria-label]').forEach(function(el){
 function setLang(lang){
   if(['ko','en','ja','zh'].indexOf(lang)<0)lang='ko';
   window.__lang=lang;
-  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);
+  document.documentElement.lang=(lang==='zh'?'zh-CN':lang);document.documentElement.dataset.lang=lang;
   var d=DICT[lang]||{};
   nodes.forEach(function(o){
     var lead=(o.orig.match(/^\s*/)||[''])[0], trail=(o.orig.match(/\s*$/)||[''])[0];
