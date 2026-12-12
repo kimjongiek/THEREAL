@@ -1,2 +1,351 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE REALITY</title><style>body{margin:0;background:#000;color:#fff;font-family:system-ui}header{padding:24px 5vw;display:flex;justify-content:space-between}h1{font-size:clamp(60px,12vw,160px);margin:20px 5vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;padding:0 5vw 60px}.item{background:#111;padding:20px}.item iframe{width:100%;height:220px;border:0}</style></head><body><header><b>THE REALITY</b><span>WHAT WE DO OUR STUDIOS OUR STORY WORKS MUSIC CONTENT</span></header><h1>WORKS<br>LATEST</h1><div class="grid"><div class="item"><iframe src="https://www.youtube.com/embed/QywUVh5ycwE"></iframe><h2>시네스파이더캠 세미나</h2></div><div class="item"><iframe src="https://www.youtube.com/embed/bv45cdc6rq8"></iframe><h2>횡성 오프로드 버기</h2></div></div></body></html>
-<!-- 교육 대학 스튜디오 공연 영화 선거방송 방송사 AR 휴먼다큐 파트너 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE REALITY — XR·AR·Virtual Production</title>
+<meta name="description" content="THE REALITY 김종익(JK) — 2009년부터 방송 현장에서 XR·AR·가상제작과 카메라 트래킹을 해온 기록.">
+<meta property="og:title" content="THE REALITY">
+<meta property="og:description" content="XR · AR · Virtual Production · Broadcast Camera Tracking">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#000;--panel:#111;--line:#2a2a2a;--text:#fff;--muted:#a8a8a8;--accent:#c8ff2e;--pad:5vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#000}
+
+/* ---------- header : logo left, menu right (PC) ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);background:linear-gradient(#000d,#0000)}
+.logo{font-weight:800;letter-spacing:.14em;font-size:18px;white-space:nowrap}
+.logo em{font-style:normal;color:var(--accent)}
+nav.pc{display:flex;gap:34px;font-size:13px;font-weight:700;letter-spacing:.12em}
+nav.pc a{opacity:.85;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav.pc a:hover{opacity:1;border-color:var(--accent)}
+.lang{font-size:12px;color:var(--muted);letter-spacing:.1em;white-space:nowrap}
+#menuBtn{display:none;background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;letter-spacing:.18em;cursor:pointer;padding:8px 0}
+
+/* ---------- mobile MENU overlay ---------- */
+#overlay{position:fixed;inset:0;z-index:60;background:#000f2;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;pointer-events:none;transition:opacity .3s}
+#overlay.open{opacity:1;pointer-events:auto}
+#overlay a.big{display:block;font-size:clamp(34px,9vw,64px);font-weight:800;letter-spacing:.02em;line-height:1.25;padding:6px 0;border-bottom:1px solid var(--line)}
+#overlay a.big:active{color:var(--accent)}
+#closeBtn{position:absolute;top:18px;right:var(--pad);background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;letter-spacing:.18em;cursor:pointer;padding:8px 0}
+#overlay .sub{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.9;letter-spacing:.06em}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 56px;background:radial-gradient(90% 60% at 80% 0%,#1d2a05 0%,#000 55%)}
+.hero .kicker{color:var(--accent);font-weight:800;letter-spacing:.22em;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,9.5vw,138px);line-height:.98;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .x{color:var(--accent)}
+.hero p{margin-top:26px;max-width:640px;color:#d8d8d8;font-size:clamp(15px,2vw,19px);line-height:1.75}
+.hero .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.12em;color:#ddd}
+
+/* ---------- sections ---------- */
+section{padding:110px var(--pad)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(38px,7vw,88px);line-height:1;font-weight:800;text-transform:uppercase}
+.sec-head h2 small{display:block;font-size:clamp(15px,2.4vw,24px);color:var(--muted);letter-spacing:.3em;margin-top:10px}
+.more{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.more:hover{color:var(--accent)}
+.lead{max-width:760px;color:#d8d8d8;font-size:clamp(15px,2vw,18px);line-height:1.85;margin-bottom:44px}
+
+/* WHAT WE DO list */
+.do-list{list-style:none}
+.do-list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px 4px;border-bottom:1px solid var(--line);font-size:clamp(22px,4.4vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:.01em;transition:.2s}
+.do-list li:hover{color:var(--accent);padding-left:14px}
+.do-list li span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-align:right;text-transform:none;white-space:nowrap}
+
+/* studios / story */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px;min-height:220px}
+.card h3{font-size:24px;margin-bottom:14px}
+.card p{color:#cfcfcf;line-height:1.8;font-size:15px}
+.card .tag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.2em;display:block;margin-bottom:16px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:24px 4px;border-bottom:1px solid var(--line)}
+.timeline b{color:var(--accent);letter-spacing:.06em}
+.timeline div{line-height:1.75;color:#e2e2e2}
+.timeline div small{display:block;color:var(--muted);margin-top:4px}
+
+/* WORKS */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:34px}
+.filters button{background:none;border:1px solid var(--line);color:#ddd;border-radius:999px;padding:9px 18px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:#fff}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#000}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.work .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#1c1c1c,#0d1403);display:flex;align-items:center;justify-content:center;padding:26px;text-align:center}
+.work .thumb b{font-size:clamp(20px,2.6vw,28px);line-height:1.35;text-transform:uppercase}
+.work iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.work .body{padding:24px 26px 28px}
+.work .cats{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.18em;margin-bottom:10px}
+.work h3{font-size:20px;line-height:1.45;margin-bottom:10px}
+.work p{color:#c9c9c9;font-size:14px;line-height:1.75}
+.work .yr{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.14em}
+.empty{display:none;color:var(--muted);padding:40px 4px;font-size:15px}
+
+/* partners + footer */
+.partners{padding-top:0}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.partner-grid div{background:#050505;padding:38px 18px;text-align:center;font-weight:800;letter-spacing:.1em;font-size:17px;color:#e8e8e8}
+.partner-grid div small{display:block;margin-top:8px;font-weight:600;letter-spacing:.14em;font-size:11px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:64px var(--pad) 44px}
+footer .big{font-size:clamp(30px,6vw,68px);font-weight:800;line-height:1.1;text-transform:uppercase}
+footer a.mail{color:var(--accent)}
+footer .row{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px 34px;color:var(--muted);font-size:13px;letter-spacing:.06em}
+footer .row a:hover{color:#fff}
+.copy{margin-top:26px;color:#666;font-size:12px;letter-spacing:.08em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- mobile layout ---------- */
+@media (max-width:900px){
+  nav.pc,.lang{display:none}
+  #menuBtn{display:block}
+  header{padding:18px var(--pad)}
+  section{padding:76px var(--pad)}
+  .hero{padding:110px var(--pad) 44px}
+  .do-list li{flex-direction:column;gap:6px}
+  .do-list li span{text-align:left;white-space:normal}
+  .timeline li{grid-template-columns:1fr;gap:6px}
+  .works{grid-template-columns:1fr}
+  .sec-head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">THE <em>REALITY</em></a>
+  <nav class="pc" aria-label="주 메뉴">
+    <a href="#what-we-do">WHAT WE DO</a>
+    <a href="#our-studios">OUR STUDIOS</a>
+    <a href="#our-story">OUR STORY</a>
+    <a href="#works">WORKS</a>
+    <a href="#music-content">MUSIC CONTENT</a>
+  </nav>
+  <span class="lang">한국어 · English</span>
+  <button id="menuBtn" aria-haspopup="true" aria-controls="overlay">MENU</button>
+</header>
+
+<div id="overlay" role="dialog" aria-label="메뉴">
+  <button id="closeBtn">닫기 ✕</button>
+  <a class="big" href="#what-we-do">WHAT WE DO</a>
+  <a class="big" href="#our-studios">OUR STUDIOS</a>
+  <a class="big" href="#our-story">OUR STORY</a>
+  <a class="big" href="#works">WORKS</a>
+  <a class="big" href="#music-content">MUSIC CONTENT</a>
+  <a class="big" href="#partners">PARTNERS</a>
+  <p class="sub">THE REALITY · 김종익(JK)<br>XR · AR · 가상제작 · 방송 카메라 트래킹<br><a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a></p>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="kicker">WE CREATE A REAL SPACE.</p>
+    <h1><span class="x">E</span>XPERIENCE<br>ON NEW STAGE<br><span class="x">E</span>XPLORE THE<br>EXTRAORDINARY</h1>
+    <p>2009년부터 방송 현장에서 XR·AR 스튜디오, 가상제작(Virtual Production),
+       방송 카메라 트래킹을 해온 김종익(JK)의 기록입니다.
+       화면 속 공간이 실제 카메라 움직임과 맞물려 살아나는 순간을 만듭니다.</p>
+    <div class="meta">
+      <span class="chip">XR · AR STUDIO</span>
+      <span class="chip">VIRTUAL PRODUCTION</span>
+      <span class="chip">CAMERA TRACKING</span>
+      <span class="chip">SINCE 2009</span>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <section id="what-we-do">
+    <div class="sec-head rv"><h2>WHAT WE DO</h2><a class="more" href="#works">VIEW MORE →</a></div>
+    <ul class="do-list">
+      <li class="rv">Virtual Production <span>XR·AR·VR 생방송 통합 시스템</span></li>
+      <li class="rv">Camera Tracking <span>stYpe · Mo-Sys 광학/기계식 트래킹</span></li>
+      <li class="rv">Broadcast AR Graphics <span>Vizrt · Unreal Engine 실시간 그래픽</span></li>
+      <li class="rv">Studio Consulting <span>대학·방송 XR 스튜디오 구축과 운영</span></li>
+      <li class="rv">Live Events <span>콘서트 · 시상식 · e스포츠 현장 기술</span></li>
+    </ul>
+  </section>
+
+  <!-- OUR STUDIOS -->
+  <section id="our-studios">
+    <div class="sec-head rv"><h2>OUR STUDIOS</h2></div>
+    <p class="lead rv">버추얼 스튜디오의 설비와 시스템 구축부터 현장 운영까지.
+       트래킹 장비 세팅, 렌즈 캘리브레이션, 동기화(Genlock/Sync),
+       실시간 렌더링 파이프라인을 현장 조건에 맞게 설계합니다.</p>
+    <div class="cols">
+      <div class="card rv"><span class="tag">UNIVERSITY</span><h3>대학 XR 스튜디오</h3>
+        <p>대학 XR 스튜디오 프로젝트(2024–2025). 교육 현장에서 쓰는 XR·AR 제작 환경 구축과 운영을 지원합니다.</p></div>
+      <div class="card rv"><span class="tag">BROADCAST</span><h3>방송 스튜디오</h3>
+        <p>KBS·SBS 등 방송사 생방송 스튜디오의 AR·XR 카메라 트래킹과 실시간 그래픽 연동 현장 경험.</p></div>
+      <div class="card rv"><span class="tag">LIVE STAGE</span><h3>공연 · 라이브 무대</h3>
+        <p>콘서트·시상식·e스포츠 무대의 XR 확장 연출과 와이어캠·크레인 트래킹 기반 AR 그래픽 송출.</p></div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section id="our-story">
+    <div class="sec-head rv"><h2>OUR STORY</h2></div>
+    <p class="lead rv">대학 영상동아리 ‘빛과그림자’에서 컴퓨터 그래픽을 처음 접했고,
+       1999년 웹 3D 디자이너로 시작해 게임 그래픽과 방송 CG·비디오 서버를 거쳐
+       2009년부터 방송 카메라 트래킹 현장에 서 있습니다.</p>
+    <ul class="timeline">
+      <li class="rv"><b>2009.11 – 2012.02</b><div>제이비캐스트 기술팀 차장(수석연구원)<small>방송 경력의 시작 — 방송 시스템 기술 지원</small></div></li>
+      <li class="rv"><b>2012.03 – 2014.05</b><div>테크본시스템즈 기술지원부<small>방송 장비·시스템 기술 지원</small></div></li>
+      <li class="rv"><b>2015.06 – 2020.01</b><div>예본 기술 지원 차장 팀장<small>카메라 트래킹 시스템 기술 지원</small></div></li>
+      <li class="rv"><b>2020.02 – 현재</b><div>THE REALITY 대표 / XR·AR·VR 기술 총괄<small>가상제작, AR/VR/XR 카메라 트래킹(stYpe, Mo-Sys) 시스템 구축 및 방송·이벤트 기술 지원</small></div></li>
+    </ul>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="sec-head rv"><h2>WORKS<small>LATEST</small></h2><a class="more" href="https://www.youtube.com/@딸바라기네" target="_blank" rel="noopener">YOUTUBE →</a></div>
+
+    <div class="filters" role="tablist" aria-label="작업 카테고리">
+      <button class="on" data-f="all">전체</button>
+      <button data-f="edu">교육</button>
+      <button data-f="univ">대학</button>
+      <button data-f="studio">스튜디오</button>
+      <button data-f="stage">공연</button>
+      <button data-f="film">영화</button>
+      <button data-f="election">선거방송</button>
+      <button data-f="broadcast">방송사 AR</button>
+      <button data-f="docu">휴먼다큐</button>
+    </div>
+
+    <div class="works" id="workGrid">
+      <article class="work rv" data-cat="studio broadcast">
+        <iframe src="https://www.youtube.com/embed/QywUVh5ycwE" title="4축 3D·AR 시네스파이더캠 라이브 시스템 세미나 현장" loading="lazy" allowfullscreen></iframe>
+        <div class="body"><p class="cats">스튜디오 · 방송사 AR</p>
+          <h3>대한민국 영상 산업의 새로운 시선 — 4축 3D·AR 시네스파이더캠 라이브 시스템 세미나 현장</h3>
+          <p>케이블에 매달린 리그와 조이스틱 오퍼레이션으로 운용되는 4축 촬영 시스템, 방송·스포츠 중계 도입 사례를 담은 세미나 기록.</p>
+          <p class="yr">2025 · CINESPIDER</p></div>
+      </article>
+
+      <article class="work rv" data-cat="edu univ studio">
+        <div class="thumb"><b>University<br>XR Studio</b></div>
+        <div class="body"><p class="cats">교육 · 대학 · 스튜디오</p>
+          <h3>대학 XR 스튜디오</h3>
+          <p>대학 XR 스튜디오 구축·운영 프로젝트. 교육 현장의 XR·AR 제작 환경을 다룹니다.</p>
+          <p class="yr">2024 – 2025</p></div>
+      </article>
+
+      <article class="work rv" data-cat="election broadcast studio">
+        <div class="thumb"><b>Election<br>Virtual Studio</b></div>
+        <div class="body"><p class="cats">선거방송 · 방송사 AR · 스튜디오</p>
+          <h3>총선 SBS·KBS Vizrt 버추얼 스튜디오 지원</h3>
+          <p>2010년 5월 총선 방송에서 SBS와 KBS의 Vizrt 버추얼 스튜디오를 지원하고, 개발자와 현장 사이의 중계 커뮤니케이션을 맡았습니다.</p>
+          <p class="yr">2010 · KBS · SBS</p></div>
+      </article>
+
+      <article class="work rv" data-cat="broadcast">
+        <div class="thumb"><b>SBS Viz<br>Weather System</b></div>
+        <div class="body"><p class="cats">방송사 AR</p>
+          <h3>SBS Vizrt Viz Weather System 점검·지원</h3>
+          <p>SBS 날씨 그래픽 시스템의 버그 수정, 제품 업그레이드 설치와 A/S 지원을 완료했습니다.</p>
+          <p class="yr">2010 – 2011 · SBS</p></div>
+      </article>
+
+      <article class="work rv" data-cat="stage">
+        <div class="thumb"><b>Concert · Awards<br>eSports XR</b></div>
+        <div class="body"><p class="cats">공연</p>
+          <h3>콘서트 · 시상식 · e스포츠 XR 무대</h3>
+          <p>라이브 콘서트와 방송 시상식, e스포츠 중계의 XR 확장 무대 연출과 실시간 AR 그래픽 파이프라인 기술 디렉팅.</p>
+          <p class="yr">2020 – 2024</p></div>
+      </article>
+
+      <article class="work rv" data-cat="studio broadcast">
+        <div class="thumb"><b>Broadcast<br>Camera Tracking</b></div>
+        <div class="body"><p class="cats">스튜디오 · 방송사 AR</p>
+          <h3>방송 카메라 트래킹 — stYpe · Mo-Sys</h3>
+          <p>stYpe와 Mo-Sys의 기계식·광학식 카메라 트래킹 시스템 AR/VR 기술 지원과 장비 지원, 렌즈 캘리브레이션.</p>
+          <p class="yr">2009 – 현재</p></div>
+      </article>
+    </div>
+    <p class="empty" id="workEmpty">이 카테고리의 작업 자료는 정리 중입니다. 확인된 프로젝트만 이곳에 올립니다.</p>
+  </section>
+
+  <!-- MUSIC CONTENT -->
+  <section id="music-content">
+    <div class="sec-head rv"><h2>MUSIC CONTENT</h2></div>
+    <p class="lead rv">음악 공연과 라이브 무대 콘텐츠의 XR 연출.
+       콘서트·시상식 무대에서 카메라 트래킹과 실시간 AR 그래픽으로
+       무대를 화면 너머까지 확장합니다.</p>
+    <div class="cols">
+      <div class="card rv"><span class="tag">LIVE SHOW</span><h3>콘서트 XR 무대</h3>
+        <p>아티스트 라이브 콘서트의 XR 확장 무대 연출과 와이어캠·크레인 트래킹 기반 AR 그래픽 송출.</p></div>
+      <div class="card rv"><span class="tag">AWARDS</span><h3>방송 시상식</h3>
+        <p>연말 시상식 등 방송 무대의 실시간 AR·XR 그래픽과 카메라 트래킹 연동.</p></div>
+      <div class="card rv"><span class="tag">ESPORTS</span><h3>e스포츠 중계</h3>
+        <p>대형 e스포츠 리그 오프닝과 경기 중계용 실시간 데이터 연동형 AR 그래픽 파이프라인.</p></div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" class="partners">
+    <div class="sec-head rv"><h2>PARTNERS</h2></div>
+    <div class="partner-grid rv">
+      <div>stYpe<small>CAMERA TRACKING</small></div>
+      <div>Mo-Sys<small>CAMERA TRACKING</small></div>
+      <div>Vizrt<small>REAL-TIME GRAPHICS</small></div>
+      <div>Unreal Engine<small>REAL-TIME RENDERING</small></div>
+      <div>Disguise<small>MEDIA SERVER</small></div>
+      <div>CINESPIDER<small>AR 3D WIRECAM</small></div>
+      <div>KBS<small>BROADCAST</small></div>
+      <div>SBS<small>BROADCAST</small></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="big">THE REALITY<br><a class="mail" href="mailto:kimjongik@kakao.com">프로젝트 문의는<br>이메일로 주세요</a></p>
+  <div class="row">
+    <span>김종익 (JK) · CEO / Creative Director</span>
+    <a href="mailto:kimjongik@kakao.com">kimjongik@kakao.com</a>
+    <a href="https://blog.naver.com/jigoo2000" target="_blank" rel="noopener">BLOG</a>
+    <a href="https://www.youtube.com/@딸바라기네" target="_blank" rel="noopener">YOUTUBE</a>
+    <a href="https://www.instagram.com/kim_chong_kook/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.threads.com/@kim_chong_kook" target="_blank" rel="noopener">THREADS</a>
+    <a href="https://www.facebook.com/kimjongiek" target="_blank" rel="noopener">FACEBOOK</a>
+    <a href="https://www.linkedin.com/in/jigoo2000/" target="_blank" rel="noopener">LINKEDIN</a>
+  </div>
+  <p class="copy">© THE REALITY. All Rights Reserved.</p>
+</footer>
+
+<script>
+// 모바일 MENU 오버레이
+var overlay=document.getElementById('overlay');
+document.getElementById('menuBtn').addEventListener('click',function(){overlay.classList.add('open');document.body.style.overflow='hidden';});
+function closeMenu(){overlay.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('closeBtn').addEventListener('click',closeMenu);
+overlay.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+
+// WORKS 카테고리 필터
+var btns=document.querySelectorAll('.filters button');
+var works=document.querySelectorAll('#workGrid .work');
+var empty=document.getElementById('workEmpty');
+btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  var f=b.dataset.f,shown=0;
+  works.forEach(function(w){
+    var ok=(f==='all'||w.dataset.cat.split(' ').indexOf(f)>-1);
+    w.style.display=ok?'':'none';if(ok)shown++;
+  });
+  empty.style.display=shown?'none':'block';
+});});
+
+// 스크롤 등장 애니메이션
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
