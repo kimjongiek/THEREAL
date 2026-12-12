@@ -35,9 +35,9 @@ nav.pc a:hover{opacity:1;border-color:var(--accent)}
 #menuBtn{display:none;background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;letter-spacing:.18em;cursor:pointer;padding:8px 0}
 
 /* ---------- mobile MENU overlay ---------- */
-#overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+#overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 #overlay.open{opacity:1;visibility:visible;pointer-events:auto}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#overlay{background:rgba(0,0,0,.94)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#overlay{background:rgba(0,0,0,.45)}}
 #overlay{overflow-y:auto;justify-content:flex-start;padding-top:78px;padding-bottom:40px}
 #overlay a.big{display:block;font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:.02em;line-height:1.2;padding:14px 0 2px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
 #overlay .subs{display:flex;flex-wrap:wrap;gap:6px 16px;padding:2px 0 12px;border-bottom:1px solid rgba(255,255,255,.22);color:#eee;font-size:13px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.7)}
