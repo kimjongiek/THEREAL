@@ -117,6 +117,21 @@ section{padding:110px var(--pad)}
 .work .yr{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.14em}
 .empty{display:none;color:var(--muted);padding:40px 4px;font-size:15px}
 
+/* WORKS LATEST — image + title horizontal slide (theme unchanged) */
+#works{overflow:hidden}
+.works{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;margin-inline:calc(-1 * var(--pad));padding:6px var(--pad) 26px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.works::-webkit-scrollbar{display:none}
+.works.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
+.work{flex:0 0 clamp(300px,42vw,760px);scroll-snap-align:start;background:none;border:0;border-radius:0;overflow:visible}
+.work .thumb{aspect-ratio:16/9;border-radius:0;background:#111}
+.work .thumb img{transition:transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.work:hover .thumb img{transform:scale(1.035)}
+.work .body{padding:18px 12px 0;text-align:center}
+.work .body>*:not(h3){display:none}
+.work h3{font-size:clamp(14px,1.35vw,18px);line-height:1.45;font-weight:600;margin:0;color:#f2f2f2}
+@media(max-width:900px){.works{grid-template-columns:none}.work{flex-basis:82vw}}
+@media (prefers-reduced-motion:reduce){.work .thumb img{transition:none}.work:hover .thumb img{transform:none}}
+
 .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
 .ref-grid figure{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .ref-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -713,7 +728,33 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     w.style.display=ok?'':'none';if(ok)shown++;
   });
   empty.style.display=shown?'none':'block';
+  document.getElementById('workGrid').scrollTo({left:0,behavior:'smooth'});
 });});
+
+
+// WORKS LATEST 드래그 슬라이드 (이미지·타이틀만 표시)
+(function(){
+  var grid=document.getElementById('workGrid');if(!grid)return;
+  var down=false,startX=0,startL=0,moved=false;
+  grid.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='touch')return;
+    down=true;moved=false;startX=e.clientX;startL=grid.scrollLeft;
+    grid.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down)return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>4)moved=true;
+    grid.scrollLeft=startL-dx;
+  });
+  function end(){if(!down)return;down=false;grid.classList.remove('dragging');}
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  grid.addEventListener('click',function(e){
+    if(moved){e.preventDefault();e.stopPropagation();moved=false;}
+  },true);
+  grid.addEventListener('dragstart',function(e){e.preventDefault();});
+})();
 
 // 메뉴에서 WORKS 카테고리 바로 열기
 document.querySelectorAll('[data-work-filter]').forEach(function(a){a.addEventListener('click',function(){
