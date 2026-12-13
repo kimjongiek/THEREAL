@@ -117,12 +117,14 @@ section{padding:110px var(--pad)}
 .work .yr{margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.14em}
 .empty{display:none;color:var(--muted);padding:40px 4px;font-size:15px}
 
-/* WORKS LATEST — image + title horizontal slide (theme unchanged) */
+/* WORKS LATEST — XON-style auto slide: image + title only, right→left,
+   fast in the middle, easing out to a slow stop, brief pause, repeat (theme unchanged) */
 #works{overflow:hidden}
-.works{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;margin-inline:calc(-1 * var(--pad));padding:6px var(--pad) 26px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.works{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scroll-behavior:auto;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;margin-inline:calc(-1 * var(--pad));padding:6px var(--pad) 26px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .works::-webkit-scrollbar{display:none}
-.works.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
-.work{flex:0 0 clamp(300px,42vw,760px);scroll-snap-align:start;background:none;border:0;border-radius:0;overflow:visible}
+.works.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.work{flex:0 0 clamp(300px,42vw,760px);background:none;border:0;border-radius:0;overflow:visible}
+#workGrid .work{opacity:1;transform:none}
 .work .thumb{aspect-ratio:16/9;border-radius:0;background:#111}
 .work .thumb img{transition:transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .work:hover .thumb img{transform:scale(1.035)}
@@ -732,11 +734,114 @@ btns.forEach(function(b){b.addEventListener('click',function(){
 });});
 
 
-// WORKS LATEST 드래그 슬라이드 (이미지·타이틀만 표시)
+// WORKS LATEST 자동 슬라이드 (XON 영상 분석: 한 칸 이동 약 3.7초 + 짧은 멈춤,
+// 가운데서 가장 빠르고 멈출 때 천천히 감속 → 여기서는 조금 빠르게 3.2초 + 0.38초 멈춤,
+// 각 프로젝트 이미지가 오른쪽에서 왼쪽으로 한 칸씩 이동, 끝에서는 복제 카드로 끊김 없이 반복)
 (function(){
   var grid=document.getElementById('workGrid');if(!grid)return;
+  var MOVE=3200, PAUSE=380;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var down=false,startX=0,startL=0,moved=false;
+  var index=0,raf=0,timer=0,touchTimer=0,resizeTimer=0;
+  var inView=false,interacting=false;
+
+  function originals(){
+    return Array.prototype.filter.call(
+      grid.querySelectorAll('.work:not(.work-clone)'),
+      function(w){return w.style.display!=='none';});
+  }
+  function padL(){return parseFloat(getComputedStyle(grid).paddingLeft)||0;}
+  function posOf(el){return el.offsetLeft-grid.offsetLeft-padL();}
+  function loopWidth(cards){
+    var c=grid.querySelector('.work-clone');
+    return (c&&cards.length)?posOf(c)-posOf(cards[0]):0;
+  }
+  function buildClones(){
+    grid.querySelectorAll('.work-clone').forEach(function(c){c.remove();});
+    if(reduced)return;
+    var cards=originals();if(cards.length<2)return;
+    var step=posOf(cards[1])-posOf(cards[0]);if(step<=0)return;
+    var need=grid.clientWidth+step,added=0,i=0;
+    while(added<need&&i<cards.length*4){
+      var c=cards[i%cards.length].cloneNode(true);
+      c.classList.add('work-clone');c.classList.remove('rv');c.classList.add('in');
+      c.setAttribute('aria-hidden','true');
+      c.querySelectorAll('a').forEach(function(a){a.setAttribute('tabindex','-1');});
+      c.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id');});
+      grid.appendChild(c);added+=step;i++;
+    }
+  }
+  /* 가운데서 가장 빠르고 시작·끝에서 천천히 (영상 속도 곡선) */
+  function easeInOut(t){return t<.5?8*t*t*t*t:1-8*Math.pow(1-t,4);}
+  function easeOut(t){return 1-Math.pow(1-t,3);}
+  function cancelAnim(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function schedule(delay){
+    clearTimeout(timer);
+    timer=setTimeout(step,delay==null?PAUSE:delay);
+  }
+  function animateTo(target,dur,done,easeFn){
+    cancelAnim();
+    var from=grid.scrollLeft,dist=target-from,t0=null,fn=easeFn||easeInOut;
+    if(Math.abs(dist)<1){grid.scrollLeft=target;if(done)done();return;}
+    function frame(ts){
+      if(!t0)t0=ts;
+      var t=Math.min(1,(ts-t0)/dur);
+      grid.scrollLeft=from+dist*fn(t);
+      if(t<1){raf=requestAnimationFrame(frame);}
+      else{raf=0;grid.scrollLeft=target;if(done)done();}
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function positions(cards){
+    var ps=cards.map(posOf),lw=loopWidth(cards);
+    if(lw>0)ps.push(posOf(cards[0])+lw);
+    return ps;
+  }
+  function normalize(cards){
+    var lw=loopWidth(cards);
+    if(lw>0&&grid.scrollLeft>=posOf(cards[0])+lw-1)grid.scrollLeft-=lw;
+    if(grid.scrollLeft<0)grid.scrollLeft=0;
+  }
+  function syncIndex(cards){
+    var ps=positions(cards),cur=grid.scrollLeft,best=0,bd=Infinity;
+    ps.forEach(function(p,i){var d=Math.abs(p-cur);if(d<bd){bd=d;best=i;}});
+    index=best>=cards.length?0:best;
+    return ps;
+  }
+  function step(){
+    if(reduced||!inView||document.hidden||interacting||down)return;
+    var cards=originals();if(cards.length<2)return;
+    if(!grid.querySelector('.work-clone'))buildClones();
+    var lw=loopWidth(cards);if(lw<=0)return;
+    normalize(cards);
+    var ps=syncIndex(cards);
+    index=index+1;
+    var target=ps[index];
+    if(target==null){index=cards.length;target=posOf(cards[0])+lw;}
+    animateTo(target,MOVE,function(){
+      if(index>=cards.length){grid.scrollLeft-=lw;index=0;}
+      schedule(PAUSE);
+    });
+  }
+  /* 드래그·스와이프 후 가장 가까운 칸으로 천천히 멈추고 자동 재생 재개 */
+  function snapAndResume(delay){
+    var cards=originals();
+    if(cards.length<2||reduced){schedule(delay);return;}
+    normalize(cards);
+    var ps=positions(cards),cur=grid.scrollLeft,best=0,bd=Infinity;
+    ps.forEach(function(p,i){var d=Math.abs(p-cur);if(d<bd){bd=d;best=i;}});
+    index=best;
+    var lw=loopWidth(cards);
+    animateTo(ps[best],Math.max(350,Math.min(900,bd*1.2)),function(){
+      if(index>=cards.length){grid.scrollLeft-=lw;index=0;}
+      schedule(delay==null?PAUSE:delay);
+    },easeOut);
+  }
+  function pauseAuto(){cancelAnim();clearTimeout(timer);}
+
+  /* 드래그 (PC) */
   grid.addEventListener('pointerdown',function(e){
+    interacting=true;pauseAuto();clearTimeout(touchTimer);
     if(e.pointerType==='touch')return;
     down=true;moved=false;startX=e.clientX;startL=grid.scrollLeft;
     grid.classList.add('dragging');
@@ -747,13 +852,72 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     if(Math.abs(dx)>4)moved=true;
     grid.scrollLeft=startL-dx;
   });
-  function end(){if(!down)return;down=false;grid.classList.remove('dragging');}
+  function end(e){
+    if(e&&e.pointerType==='touch'){
+      interacting=false;
+      clearTimeout(touchTimer);
+      touchTimer=setTimeout(function(){if(!interacting)snapAndResume(900);},900);
+      return;
+    }
+    if(!down)return;
+    down=false;interacting=false;grid.classList.remove('dragging');
+    snapAndResume(900);
+  }
   window.addEventListener('pointerup',end);
   window.addEventListener('pointercancel',end);
   grid.addEventListener('click',function(e){
     if(moved){e.preventDefault();e.stopPropagation();moved=false;}
   },true);
   grid.addEventListener('dragstart',function(e){e.preventDefault();});
+  /* 가로 휠·트랙패드 스크롤 시 잠시 멈췄다 재개 */
+  grid.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    pauseAuto();clearTimeout(touchTimer);
+    touchTimer=setTimeout(function(){if(!interacting&&!down)snapAndResume(900);},1200);
+  },{passive:true});
+  grid.addEventListener('focusin',function(){interacting=true;pauseAuto();});
+  grid.addEventListener('focusout',function(){
+    interacting=false;schedule(1200);
+  });
+
+  /* 카테고리 필터: 처음으로 돌아가 복제 카드를 다시 만들고 재시작 */
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      pauseAuto();index=0;grid.scrollLeft=0;
+      buildClones();schedule(900);
+    });
+  });
+  /* 언어 전환 시 복제 카드 문구도 새 언어로 다시 복제 */
+  if(window.MutationObserver){
+    new MutationObserver(function(){buildClones();})
+      .observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+  }
+  var lastW=window.innerWidth;
+  window.addEventListener('resize',function(){
+    if(window.innerWidth===lastW)return;
+    lastW=window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      pauseAuto();buildClones();
+      var cards=originals();
+      if(cards.length){index=index%cards.length;grid.scrollLeft=posOf(cards[index]);}
+      schedule(700);
+    },250);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)pauseAuto();else schedule(700);
+  });
+  /* 화면에 보일 때만 자동 재생 */
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        inView=e.isIntersecting;
+        if(inView)schedule(700);else pauseAuto();
+      });
+    },{threshold:.15}).observe(grid);
+  }else{inView=true;schedule(700);}
+
+  buildClones();
 })();
 
 // 메뉴에서 WORKS 카테고리 바로 열기
