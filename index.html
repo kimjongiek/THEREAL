@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Space+Grotesk:wght@500;700&family=ZCOOL+QingKe+HuangYou&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Space+Grotesk:wght@500;700&family=ZCOOL+QingKe+HuangYou&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--panel:#111;--line:#2a2a2a;--text:#fff;--muted:#a8a8a8;--accent:#c8ff2e;--pad:5vw}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -332,6 +332,15 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
 @keyframes eTurn{from{color:#fff}to{color:var(--accent)}}
 @keyframes ePulse{from{color:var(--accent)}to{color:#e8ff8f;text-shadow:0 0 .35em rgba(200,255,46,.45)}}
 @media (prefers-reduced-motion:reduce){.e-lime{animation:none;color:var(--accent)}}
+
+/* 맨 위 타이틀만: Thin(100)에서 Bold(850)로 부드럽게 (가변 폰트 wght 축) */
+.hero h1{font-family:"Archivo","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:850;font-stretch:112%;font-variation-settings:'wght' 850,'wdth' 112;animation:heroThinToBold 2.6s cubic-bezier(.22,1,.36,1) both}
+.hero h1 span.e-lime{font-variation-settings:inherit!important}
+@keyframes heroThinToBold{
+  from{font-weight:100;font-variation-settings:'wght' 100,'wdth' 112}
+  to{font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}
+}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
 </style>
 </head>
 <body>
