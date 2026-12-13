@@ -334,13 +334,14 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
 @media (prefers-reduced-motion:reduce){.e-lime{animation:none;color:var(--accent)}}
 
 /* 맨 위 타이틀만: Thin(100)에서 Bold(850)로 부드럽게 (가변 폰트 wght 축) */
-.hero h1{font-family:"Archivo","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:850;font-stretch:112%;font-variation-settings:'wght' 850,'wdth' 112;animation:heroThinToBold 2.6s cubic-bezier(.22,1,.36,1) both}
+.hero h1{font-family:"Archivo","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:100;font-stretch:112%;font-variation-settings:'wght' 100,'wdth' 112}
+.hero h1.play{animation:heroThinToBold 3.4s cubic-bezier(.22,1,.36,1) .15s both}
 .hero h1 span.e-lime{font-variation-settings:inherit!important}
 @keyframes heroThinToBold{
   from{font-weight:100;font-variation-settings:'wght' 100,'wdth' 112}
   to{font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}
 }
-@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none;font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}}
 </style>
 </head>
 <body>
@@ -748,7 +749,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){
 // 각 프로젝트 이미지가 오른쪽에서 왼쪽으로 한 칸씩 이동, 끝에서는 복제 카드로 끊김 없이 반복)
 (function(){
   var grid=document.getElementById('workGrid');if(!grid)return;
-  var MOVE=3200, PAUSE=380;
+  var MOVE=2600, PAUSE=350;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var down=false,startX=0,startL=0,moved=false;
   var index=0,raf=0,timer=0,touchTimer=0,resizeTimer=0;
@@ -781,7 +782,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     }
   }
   /* 가운데서 가장 빠르고 시작·끝에서 천천히 (영상 속도 곡선) */
-  function easeInOut(t){return t<.5?8*t*t*t*t:1-8*Math.pow(1-t,4);}
+  function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
   function easeOut(t){return 1-Math.pow(1-t,3);}
   function cancelAnim(){if(raf)cancelAnimationFrame(raf);raf=0;}
   function schedule(delay){
@@ -884,10 +885,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     pauseAuto();clearTimeout(touchTimer);
     touchTimer=setTimeout(function(){if(!interacting&&!down)snapAndResume(900);},1200);
   },{passive:true});
-  grid.addEventListener('focusin',function(){interacting=true;pauseAuto();});
-  grid.addEventListener('focusout',function(){
-    interacting=false;schedule(1200);
-  });
+  grid.addEventListener('focusin',function(){pauseAuto();clearTimeout(touchTimer);touchTimer=setTimeout(function(){if(!down)snapAndResume(400);},2500);});
 
   /* 카테고리 필터: 처음으로 돌아가 복제 카드를 다시 만들고 재시작 */
   document.querySelectorAll('.filters button').forEach(function(b){
@@ -921,9 +919,9 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     new IntersectionObserver(function(es){
       es.forEach(function(e){
         inView=e.isIntersecting;
-        if(inView)schedule(700);else pauseAuto();
+        if(inView)schedule(250);else pauseAuto();
       });
-    },{threshold:.15}).observe(grid);
+    },{threshold:.01,rootMargin:'240px 0px'}).observe(grid);
   }else{inView=true;schedule(700);}
 
   buildClones();
@@ -1220,5 +1218,23 @@ fetch('https://map.pstatic.net/nrb/styles/basic@2x.json?fmt=jpg&mt=bg.ol.lko.sw.
 })();
 </script>
 
+
+<script>
+// 맨 위 타이틀 Thin→Bold: 폰트 로드 후 재생, 다시 보일 때마다 재생
+(function(){
+  var h=document.querySelector('.hero h1');if(!h)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function play(){h.classList.remove('play');void h.offsetWidth;h.classList.add('play');}
+  play();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(play);
+  if(window.IntersectionObserver){
+    var was=false;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!was)play();
+      was=e.isIntersecting;
+    });},{threshold:.35}).observe(h);
+  }
+})();
+</script>
 </body>
 </html>
