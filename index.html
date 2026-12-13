@@ -310,7 +310,8 @@ html{zoom:.9}
 
 
 /* 모든 영어 E/e: 연두색으로 바뀌는 애니메이션 */
-.e-lime{color:inherit;animation:eTurn .9s ease var(--e-delay,0ms) forwards,ePulse 3.4s ease-in-out calc(var(--e-delay,0ms) + .9s) infinite alternate}
+span.e-lime{color:inherit;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;white-space:inherit!important;text-align:inherit!important;line-height:inherit!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important;animation:eTurn .9s ease var(--e-delay,0ms) forwards,ePulse 3.4s ease-in-out calc(var(--e-delay,0ms) + .9s) infinite alternate}
+span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;white-space:inherit!important;text-align:inherit!important;line-height:inherit!important;color:inherit!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important}
 @keyframes eTurn{to{color:var(--accent)}}
 @keyframes ePulse{from{color:var(--accent)}to{color:#e8ff8f;text-shadow:0 0 .35em rgba(200,255,46,.45)}}
 @media (prefers-reduced-motion:reduce){.e-lime{animation:none;color:var(--accent)}}
@@ -803,8 +804,16 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
           frag.appendChild(span);
         }else frag.appendChild(document.createTextNode(part));
       });
-      records.push({node:node,inserted:Array.prototype.slice.call(frag.childNodes)});
-      node.parentNode.replaceChild(frag,node);
+      var disp=node.parentElement?getComputedStyle(node.parentElement).display:'';
+      if(/flex|grid/.test(disp)){
+        var wrap=document.createElement('span');wrap.className='e-wrap';
+        wrap.appendChild(frag);
+        records.push({node:node,inserted:[wrap]});
+        node.parentNode.replaceChild(wrap,node);
+      }else{
+        records.push({node:node,inserted:Array.prototype.slice.call(frag.childNodes)});
+        node.parentNode.replaceChild(frag,node);
+      }
     });
     watch();
   }
