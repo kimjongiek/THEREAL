@@ -334,14 +334,13 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
 @media (prefers-reduced-motion:reduce){.e-lime{animation:none;color:var(--accent)}}
 
 /* 맨 위 타이틀만: Thin(100)에서 Bold(850)로 부드럽게 (가변 폰트 wght 축) */
-.hero h1{font-family:"Archivo","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:100;font-stretch:112%;font-variation-settings:'wght' 100,'wdth' 112}
-.hero h1.play{animation:heroThinToBold 3.4s cubic-bezier(.22,1,.36,1) .15s both}
-.hero h1 span.e-lime{font-variation-settings:inherit!important}
+.hero h1{font-family:"Archivo","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:100;font-stretch:112%;font-variation-settings:'wght' 100,'wdth' 112;animation:heroThinToBold 6s ease-in-out infinite}
+.hero h1 span{font-weight:inherit!important;font-variation-settings:inherit!important}
 @keyframes heroThinToBold{
-  from{font-weight:100;font-variation-settings:'wght' 100,'wdth' 112}
-  to{font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}
+  0%,18%{font-weight:100;font-variation-settings:'wght' 100,'wdth' 112}
+  50%,82%{font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}
+  100%{font-weight:100;font-variation-settings:'wght' 100,'wdth' 112}
 }
-@media (prefers-reduced-motion:reduce){.hero h1{animation:none;font-weight:850;font-variation-settings:'wght' 850,'wdth' 112}}
 </style>
 </head>
 <body>
@@ -750,10 +749,10 @@ btns.forEach(function(b){b.addEventListener('click',function(){
 (function(){
   var grid=document.getElementById('workGrid');if(!grid)return;
   var MOVE=2600, PAUSE=350;
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced=false; /* JK가 명시적으로 요청한 자동 슬라이드라 reduced-motion으로 끄지 않음 */
   var down=false,startX=0,startL=0,moved=false;
   var index=0,raf=0,timer=0,touchTimer=0,resizeTimer=0;
-  var inView=false,interacting=false;
+  var inView=true,interacting=false,lastStep=Date.now();
 
   function originals(){
     return Array.prototype.filter.call(
@@ -819,7 +818,10 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     return ps;
   }
   function step(){
-    if(reduced||!inView||document.hidden||interacting||down)return;
+    if(reduced||document.hidden||interacting||down)return;
+    var r=grid.getBoundingClientRect();
+    if(r.bottom<-320||r.top>window.innerHeight+320)return;
+    lastStep=Date.now();
     var cards=originals();if(cards.length<2)return;
     if(!grid.querySelector('.work-clone'))buildClones();
     var lw=loopWidth(cards);if(lw<=0)return;
@@ -885,7 +887,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     pauseAuto();clearTimeout(touchTimer);
     touchTimer=setTimeout(function(){if(!interacting&&!down)snapAndResume(900);},1200);
   },{passive:true});
-  grid.addEventListener('focusin',function(){pauseAuto();clearTimeout(touchTimer);touchTimer=setTimeout(function(){if(!down)snapAndResume(400);},2500);});
+  grid.addEventListener('focusin',function(){clearTimeout(touchTimer);touchTimer=setTimeout(function(){if(!down&&!interacting)schedule(400);},800);});
 
   /* 카테고리 필터: 처음으로 돌아가 복제 카드를 다시 만들고 재시작 */
   document.querySelectorAll('.filters button').forEach(function(b){
@@ -925,6 +927,11 @@ btns.forEach(function(b){b.addEventListener('click',function(){
   }else{inView=true;schedule(700);}
 
   buildClones();
+  schedule(600);
+  setInterval(function(){
+    if(document.hidden||interacting||down||raf)return;
+    if(Date.now()-lastStep>5200)step();
+  },1800);
 })();
 
 // 메뉴에서 WORKS 카테고리 바로 열기
@@ -1223,17 +1230,10 @@ fetch('https://map.pstatic.net/nrb/styles/basic@2x.json?fmt=jpg&mt=bg.ol.lko.sw.
 // 맨 위 타이틀 Thin→Bold: 폰트 로드 후 재생, 다시 보일 때마다 재생
 (function(){
   var h=document.querySelector('.hero h1');if(!h)return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  function play(){h.classList.remove('play');void h.offsetWidth;h.classList.add('play');}
-  play();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(play);
-  if(window.IntersectionObserver){
-    var was=false;
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting&&!was)play();
-      was=e.isIntersecting;
-    });},{threshold:.35}).observe(h);
-  }
+  /* 애니메이션은 CSS infinite로 계속 돈다. 폰트 로드 후 처음부터 다시 시작만 한다. */
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+    h.style.animation='none';void h.offsetWidth;h.style.animation='';
+  });
 })();
 </script>
 </body>
