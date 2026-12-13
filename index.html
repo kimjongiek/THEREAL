@@ -309,10 +309,10 @@ html[lang^="ko"] .sec-head h2 small,html[lang^="ja"] .sec-head h2 small,html[lan
 html{zoom:.9}
 
 
-/* 모든 영어 E/e: 연두색으로 바뀌는 애니메이션 */
-span.e-lime{color:inherit;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;white-space:inherit!important;text-align:inherit!important;line-height:inherit!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important;animation:eTurn .9s ease var(--e-delay,0ms) forwards,ePulse 3.4s ease-in-out calc(var(--e-delay,0ms) + .9s) infinite alternate}
+/* 제목 영어 E/e만: 흰색에서 순서대로 연두색으로 바뀌는 애니메이션 (설명·본문 E는 원래 색 유지) */
+span.e-lime{color:inherit;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;white-space:inherit!important;text-align:inherit!important;line-height:inherit!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important;animation:eTurn 1.1s ease var(--e-delay,0ms) both,ePulse 3.4s ease-in-out calc(var(--e-delay,0ms) + 1.1s) infinite alternate}
 span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;white-space:inherit!important;text-align:inherit!important;line-height:inherit!important;color:inherit!important;position:static!important;background:none!important;padding:0!important;margin:0!important;border:0!important}
-@keyframes eTurn{to{color:var(--accent)}}
+@keyframes eTurn{from{color:#fff}to{color:var(--accent)}}
 @keyframes ePulse{from{color:var(--accent)}to{color:#e8ff8f;text-shadow:0 0 .35em rgba(200,255,46,.45)}}
 @media (prefers-reduced-motion:reduce){.e-lime{animation:none;color:var(--accent)}}
 </style>
@@ -764,15 +764,19 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 </script>
 
 <script>
-/* 모든 영어 E/e를 연두색 애니메이션 span으로 감싼다.
+/* 제목(h1·h2·h3, WHAT WE DO 목록 제목, 로고, 큰 메뉴/푸터 타이틀)의 영어 E/e만
+   흰색→연두색 애니메이션 span으로 감싼다. 설명·본문·메뉴·칩 등의 E는 원래 색 그대로 둔다.
    언어 전환(setLang) 전에는 풀고(unpaint) 전환 후 다시 감싸 번역이 깨지지 않게 한다. */
 (function(){
   var observer=null, queued=false, records=[];
+  var TITLE='h1,h2,h3,.do-list>li,footer .big,.news-card .thumb b,.logo,#overlay .big';
   function skip(node){
     var el=node.parentElement;
     if(!el||!/[Ee]/.test(node.nodeValue))return true;
     if(/^(SCRIPT|STYLE|SELECT|OPTION|TEXTAREA|INPUT|NOSCRIPT)$/.test(el.tagName))return true;
     if(el.closest('.e-lime,svg'))return true;
+    if(!el.closest(TITLE))return true;
+    if(el.closest('.do-list li span'))return true; /* 목록 오른쪽 설명은 원래 색 */
     return false;
   }
   function watch(){
@@ -791,15 +795,19 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
       return skip(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
     var nodes=[],n;
     while((n=walker.nextNode()))nodes.push(n);
-    var count=document.querySelectorAll('.e-lime').length;
+    var titleCounts=new Map();
     nodes.forEach(function(node){
+      var title=node.parentElement?node.parentElement.closest(TITLE):null;
+      if(title&&!titleCounts.has(title))titleCounts.set(title,title.querySelectorAll('.e-lime').length);
       var frag=document.createDocumentFragment();
       node.nodeValue.split(/([Ee])/).forEach(function(part){
         if(!part)return;
         if(part==='E'||part==='e'){
           var span=document.createElement('span');
           span.className='e-lime';
-          span.style.setProperty('--e-delay',((count++%48)*40)+'ms');
+          var idx=title?(titleCounts.get(title)||0):0;
+          if(title)titleCounts.set(title,idx+1);
+          span.style.setProperty('--e-delay',((title&&title.tagName==='H1')?(250+idx*380):(idx*260))+'ms');
           span.textContent=part;
           frag.appendChild(span);
         }else frag.appendChild(document.createTextNode(part));
