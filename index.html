@@ -353,6 +353,7 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
 .partner-group{margin:36px 0 14px;font-size:15px;letter-spacing:.18em;color:#bdbdbd}
 .music-marquee{overflow:hidden;margin:18px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.music-track{display:flex;gap:36px;width:max-content;animation:musicFlow 28s linear infinite}.music-track span{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.06em;white-space:nowrap;color:#ddd}.music-track img{width:120px;height:68px;object-fit:cover;border-radius:8px}@keyframes musicFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.music-track{animation:none}}
 #reference{overflow:hidden}.ref-grid.ref-flow{display:flex;flex-wrap:nowrap;gap:18px;width:max-content;animation:musicFlow 40s linear infinite}.ref-grid.ref-flow figure{flex:0 0 340px}@media (prefers-reduced-motion:reduce){.ref-grid.ref-flow{animation:none}}
+.flow-slider{overflow:hidden;margin:18px 0 28px}.flow-track{display:flex;gap:18px;transition:transform 2.6s cubic-bezier(.22,1,.36,1)}.flow-track>*{flex:0 0 min(420px,82vw)}.flow-track img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}.flow-track h3{margin:10px 0 0;font-size:18px}
 </style>
 </head>
 <body>
@@ -1346,5 +1347,8 @@ fetch('https://map.pstatic.net/nrb/styles/basic@2x.json?fmt=jpg&mt=bg.ol.lko.sw.
 document.querySelectorAll("[data-application]").forEach(function(a){a.addEventListener("click",function(e){try{var bin=atob(docs[a.dataset.application]);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));var t=document.createElement("a");t.href=url;t.download=a.getAttribute("download");document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);e.preventDefault();}catch(err){}});});
 })();
 </script>
+<script>(function flowSlider(){function make(items,anchor){if(!items.length||!anchor)return;var box=document.createElement('div');box.className='flow-slider';var track=document.createElement('div');track.className='flow-track';items.forEach(function(it){var img=it.querySelector('img');var t=it.querySelector('h3,figcaption');var d=document.createElement('div');d.innerHTML=(img?'<img src="'+img.src+'" alt="">':'')+'<h3>'+(t?t.textContent.split('—')[0].trim():'')+'</h3>';track.appendChild(d);});box.appendChild(track);anchor.parentNode.insertBefore(box,anchor);var i=0;setInterval(function(){var w=track.children[0].offsetWidth+18;var max=Math.max(0,track.scrollWidth-box.offsetWidth);i+=w;if(i>max)i=0;track.style.transform='translateX(-'+i+'px)';},2950);}
+make([].slice.call(document.querySelectorAll('#reference .ref-grid figure')),document.querySelector('#reference .ref-grid'));
+make([].slice.call(document.querySelectorAll('.work[data-cat*="music"]')),document.querySelector('#music-content .cols'));})();</script>
 </body>
 </html>
