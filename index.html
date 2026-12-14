@@ -1358,7 +1358,7 @@ make([].slice.call(document.querySelectorAll('#reference .ref-grid figure')),doc
 make([].slice.call(document.querySelectorAll('.work[data-cat*="music"]')),document.querySelector('#music-content .cols'));})();</script>
 <script>(function liquidGlassMenu(){var nav=document.querySelector('nav.pc');if(!nav)return;var drop=document.createElement('div');drop.className='glass-drop';nav.appendChild(drop);
 var x=0,vx=0,tx=0,w=54,tw=54,show=0;
-nav.querySelectorAll('.item,a').forEach(function(el){el.addEventListener('pointerenter',function(){var r=el.getBoundingClientRect(),n=nav.getBoundingClientRect();tx=r.left-n.left+r.width/2;tw=Math.max(54,r.width+24);show=1})});
+nav.querySelectorAll('.item,a').forEach(function(el){el.addEventListener('pointerenter',function(){tx=el.offsetLeft+el.offsetWidth/2;tw=Math.max(54,el.offsetWidth+24);show=1})});
 nav.addEventListener('pointerleave',function(){show=0});
 (function loop(){vx+=(tx-x)*0.08;vx*=0.78;x+=vx;w+=(tw-w)*0.12;var stretch=1+Math.min(.9,Math.abs(vx)*0.012);
 drop.style.opacity=show;drop.style.width=w+'px';drop.style.transform='translateX('+(x-w/2)+'px) scaleX('+stretch+') scaleY('+(2-stretch>0.72?2-stretch:0.72)+')';
