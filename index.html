@@ -1346,7 +1346,5 @@ fetch('https://map.pstatic.net/nrb/styles/basic@2x.json?fmt=jpg&mt=bg.ol.lko.sw.
 document.querySelectorAll("[data-application]").forEach(function(a){a.addEventListener("click",function(e){try{var bin=atob(docs[a.dataset.application]);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));var t=document.createElement("a");t.href=url;t.download=a.getAttribute("download");document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);e.preventDefault();}catch(err){}});});
 })();
 </script>
-<script>(function(){var g=document.querySelector('#reference .ref-grid');if(!g)return;g.innerHTML+=g.innerHTML;g.classList.add('ref-flow');})();</script>
-<script>(function buildMusicMarquee(){var cards=[].slice.call(document.querySelectorAll('.work[data-cat*="music"]')).filter(function(c){return c.querySelector('h3').textContent.indexOf('시상식 AR')<0;}).slice(0,9);if(!cards.length)return;var strip=cards.map(function(c){var img=c.querySelector('img');var t=c.querySelector('h3');return '<span>'+(img?'<img src="'+img.src+'" alt="">':'')+(t?t.textContent:'')+'</span>';}).join('');document.querySelectorAll('#music-content .cols, #works .works').forEach(function(el){var d=document.createElement('div');d.className='music-marquee';d.innerHTML='<div class="music-track">'+strip+strip+'</div>';el.parentNode.insertBefore(d,el);});})();</script>
 </body>
 </html>
