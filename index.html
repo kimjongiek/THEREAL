@@ -422,7 +422,7 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
     <p class="lead rv">버추얼 스튜디오의 설비와 시스템 구축부터 현장 운영까지.
        트래킹 장비 세팅, 렌즈 캘리브레이션, 동기화(Genlock/Sync),
        실시간 렌더링 파이프라인을 현장 조건에 맞게 설계합니다.</p>
-    <div class="cols">
+        <div class="cols">
       <div class="card rv"><span class="tag">UNIVERSITY</span><h3>대학 XR 스튜디오</h3>
         <p>대학 XR 스튜디오 프로젝트(2024–2025). 교육 현장에서 쓰는 XR·AR 제작 환경 구축과 운영을 지원합니다.</p></div>
       <div class="card rv"><span class="tag">BROADCAST</span><h3>방송 스튜디오</h3>
@@ -462,7 +462,7 @@ span.e-wrap{font:inherit!important;letter-spacing:inherit!important;text-transfo
     </div>
 
     <div class="works" id="workGrid">
-      <article class="work rv" data-cat="event" data-date="2026-12-12"><div class="thumb"><a href="https://www.dongyang.ac.kr/dmu/4911/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZG11JTJGNjc2JTJGMjQ4NjY1JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener"><img src="https://www.dongyang.ac.kr/CrossEditor/binary/images/000042/XR%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4_%EA%B0%9C%EC%86%8C%EC%8B%9D_%EB%8C%80%ED%91%9C_%EC%82%AC%EC%A7%84_2.jpg" alt="AI 협업" loading="lazy"></a></div><div class="body"><p class="cats">교육 · 대학</p><h3>AR·XR 방송과 AI의 협업, 그리고 피지컬 AI까지</h3><p>동양미래대 현장에서 본 미래를 기록한 블로그 글. <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p><p class="yr">2026 · BLOG</p><p class="source-links">이미지 출처: <a href="https://www.dongyang.ac.kr/dmu/4911/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZG11JTJGNjc2JTJGMjQ4NjY1JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">동양미래대학교 — AR·VR콘텐츠디자인과 XR Studio Open Lab 개소식 개최</a></p></div></article>
+            <article class="work rv" data-cat="event" data-date="2026-12-12"><div class="thumb"><a href="https://www.dongyang.ac.kr/dmu/4911/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZG11JTJGNjc2JTJGMjQ4NjY1JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener"><img src="https://www.dongyang.ac.kr/CrossEditor/binary/images/000042/XR%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4_%EA%B0%9C%EC%86%8C%EC%8B%9D_%EB%8C%80%ED%91%9C_%EC%82%AC%EC%A7%84_2.jpg" alt="AI 협업" loading="lazy"></a></div><div class="body"><p class="cats">교육 · 대학</p><h3>AR·XR 방송과 AI의 협업, 그리고 피지컬 AI까지</h3><p>동양미래대 현장에서 본 미래를 기록한 블로그 글. <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p><p class="yr">2026 · BLOG</p><p class="source-links">이미지 출처: <a href="https://www.dongyang.ac.kr/dmu/4911/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZG11JTJGNjc2JTJGMjQ4NjY1JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">동양미래대학교 — AR·VR콘텐츠디자인과 XR Studio Open Lab 개소식 개최</a></p></div></article>
       <article class="work rv" data-cat="tv" data-date="2026-03">
         <div class="thumb"><a href="http://tech.kobeta.com/kbs-%eb%8d%b0%ec%9d%b4%ed%84%b0%ec%99%80-%ea%b3%b5%ea%b0%84%ec%9d%84-%ec%97%b0%ea%b2%b0%ed%95%b4-%ec%83%88%eb%a1%ad%ea%b2%8c-%ec%84%a0%ea%b1%b0%eb%b0%a9%ec%86%a1%ec%9d%84-%ea%b8%b0%ec%88%a0%ed%95%98/" target="_blank" rel="noopener"><img alt="KBS 지방선거 방송 라이브 AR" data-kbs-election-image="image-385540cb" loading="lazy"></a></div>
         <div class="body"><p class="cats">선거방송 · 방송사 AR · 스튜디오</p>
@@ -1347,5 +1347,6 @@ document.querySelectorAll("[data-application]").forEach(function(a){a.addEventLi
 })();
 </script>
 <script>(function(){var g=document.querySelector('#reference .ref-grid');if(!g)return;g.innerHTML+=g.innerHTML;g.classList.add('ref-flow');})();</script>
+<script>(function buildMusicMarquee(){var cards=[].slice.call(document.querySelectorAll('.work[data-cat*="music"]')).slice(0,9);if(!cards.length)return;var strip=cards.map(function(c){var img=c.querySelector('img');var t=c.querySelector('h3');return '<span>'+(img?'<img src="'+img.src+'" alt="">':'')+(t?t.textContent:'')+'</span>';}).join('');document.querySelectorAll('#music-content .cols, #works .works').forEach(function(el){var d=document.createElement('div');d.className='music-marquee';d.innerHTML='<div class="music-track">'+strip+strip+'</div>';el.parentNode.insertBefore(d,el);});})();</script>
 </body>
 </html>
