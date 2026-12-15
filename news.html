@@ -415,8 +415,9 @@ nav.pc .item:hover .drop{animation:glassPop .45s cubic-bezier(.2,1.4,.3,1)}
         <p>동양미래대 현장에서 본 AR·XR 방송과 AI 협업의 미래를 블로그에 기록했습니다.</p>
         <p class="date">2026 · <a href="https://blog.naver.com/jigoo2000/224513073870" target="_blank" rel="noopener">글 보기 →</a></p>
         <p class="source-links">이미지 출처: <a href="https://www.dongyang.ac.kr/dmu/4911/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZG11JTJGNjc2JTJGMjQ4NjY1JTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank" rel="noopener">동양미래대학교 — AR·VR콘텐츠디자인과 XR Studio Open Lab 개소식 개최</a></p></article>
+      <article class="news-card rv" id="newsPlusTile" style="display:none;align-items:center;justify-content:center;min-height:220px;border:2px dashed #2D86B3;cursor:pointer;text-align:center" title="새 소식 추가"><div><span style="font-size:64px;color:#2D86B3;line-height:1">+</span><p style="color:#2D86B3;margin:8px 0 0">새 소식 추가</p></div></article>
     </div>
-  <article class="card" style="display:flex;align-items:center;justify-content:center;min-height:220px;border:2px dashed #2D86B3;cursor:pointer" onclick="let u=prompt('기사·유튜브 링크');if(!u)return;let ti=prompt('제목');let th=prompt('썸네일 이미지 주소');let a=document.createElement('article');a.className='card';a.innerHTML='<img src=\''+th+'\' style=\'width:100%\'><h3>'+ti+'</h3><a href=\''+u+'\' target=_blank>보기</a>';this.before(a)"><span style="font-size:64px;color:#2D86B3">+</span></article></section><section id="reference">
+  </section><section id="reference">
     <div class="sec-head rv"><h2>REFERENCE<small>AR · XR STUDIO</small></h2><a class="more" href="https://tech.kobeta.com/" target="_blank" rel="noopener">월간 방송과기술 →</a></div>
     <p class="lead rv">AR·XR 합성, 카메라 트래킹 연동, XR 스튜디오 장비 참고 이미지입니다. 아래 이미지는 THE REALITY의 작업 사진이 아닌 참고 자료이며, 각 이미지의 출처를 표기했습니다.</p>
     <div class="ref-grid">
@@ -1000,5 +1001,44 @@ document.querySelectorAll("[data-application]").forEach(function(a){a.addEventLi
 })();
 </script>
 
-<style>.news-sub{position:relative}.news-submenu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-radius:14px;padding:8px;min-width:130px;z-index:99}.news-sub:hover .news-submenu{display:block}.news-submenu a{display:block;padding:8px 14px;color:#fff;text-decoration:none;white-space:nowrap}.news-submenu a:hover{color:#2D86B3}</style><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href="news.html"],a[href="#news"]').forEach(function(a){if(a.closest('.news-sub'))return;var w=document.createElement('span');w.className='news-sub';a.parentNode.insertBefore(w,a);w.appendChild(a);var m=document.createElement('span');m.className='news-submenu';m.innerHTML='<a href="news.html#news">뉴스</a><a href="news.html#event">이벤트</a>';w.appendChild(m);});});</script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href="careers.html"],a[href="#careers"]').forEach(function(a){if(a.closest('.news-sub'))return;var w=document.createElement('span');w.className='news-sub';a.parentNode.insertBefore(w,a);w.appendChild(a);var m=document.createElement('span');m.className='news-submenu';m.innerHTML='<a href="assets/thereal-application-windows.docx" download>이력서 다운로드 (Windows)</a><a href="assets/thereal-application-mac.docx" download>이력서 다운로드 (Mac)</a>';w.appendChild(m);});});</script><article style="padding:24px 6vw"><h3></a></article><style>.yt-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1200px;margin:0 auto;padding:0 6vw;box-sizing:border-box}.yt-thumbs a{display:block;overflow:hidden;border-radius:12px;aspect-ratio:16/9}.yt-thumbs img{width:100%;height:100%;object-fit:cover;display:block}</style></body>
+<style>.news-sub{position:relative}.news-submenu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-radius:14px;padding:8px;min-width:130px;z-index:99}.news-sub:hover .news-submenu{display:block}.news-submenu a{display:block;padding:8px 14px;color:#fff;text-decoration:none;white-space:nowrap}.news-submenu a:hover{color:#2D86B3}</style><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href="news.html"],a[href="#news"]').forEach(function(a){if(a.closest('.news-sub'))return;var w=document.createElement('span');w.className='news-sub';a.parentNode.insertBefore(w,a);w.appendChild(a);var m=document.createElement('span');m.className='news-submenu';m.innerHTML='<a href="news.html#news">뉴스</a><a href="news.html#event">이벤트</a>';w.appendChild(m);});});</script><script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href="careers.html"],a[href="#careers"]').forEach(function(a){if(a.closest('.news-sub'))return;var w=document.createElement('span');w.className='news-sub';a.parentNode.insertBefore(w,a);w.appendChild(a);var m=document.createElement('span');m.className='news-submenu';m.innerHTML='<a href="assets/thereal-application-windows.docx" download>이력서 다운로드 (Windows)</a><a href="assets/thereal-application-mac.docx" download>이력서 다운로드 (Mac)</a>';w.appendChild(m);});});</script><article style="padding:24px 6vw"><h3></a></article><style>.yt-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1200px;margin:0 auto;padding:0 6vw;box-sizing:border-box}.yt-thumbs a{display:block;overflow:hidden;border-radius:12px;aspect-ratio:16/9}.yt-thumbs img{width:100%;height:100%;object-fit:cover;display:block}</style><script>
+(function(){
+  var KEY='thereal-news-added-v1';
+  var admin=false;
+  try{ admin=location.hostname!=='thereal.podu.dev' || new URLSearchParams(location.search).get('admin')==='1' || localStorage.getItem('thereal-admin')==='1';
+       if(new URLSearchParams(location.search).get('admin')==='1') localStorage.setItem('thereal-admin','1'); }catch(e){}
+  var tile=document.getElementById('newsPlusTile'); if(!tile) return;
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} }
+  function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} }
+  function ytThumb(u){ var m=String(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/); return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''; }
+  function render(){
+    document.querySelectorAll('[data-added-news]').forEach(function(e){e.remove()});
+    load().forEach(function(it,idx){
+      var a=document.createElement('article'); a.className='news-card rv'; a.setAttribute('data-added-news','1');
+      var th=it.thumb||ytThumb(it.url);
+      var d=document.createElement('div'); d.className='thumb';
+      var link=document.createElement('a'); link.href=it.url; link.target='_blank'; link.rel='noopener';
+      if(th){ var img=document.createElement('img'); img.src=th; img.alt=it.title; img.loading='lazy'; link.appendChild(img); }
+      d.appendChild(link); a.appendChild(d);
+      var h=document.createElement('h3'); h.textContent=it.title; a.appendChild(h);
+      var p=document.createElement('p'); p.className='date';
+      var l2=document.createElement('a'); l2.href=it.url; l2.target='_blank'; l2.rel='noopener'; l2.textContent='보기 →'; p.appendChild(l2);
+      if(admin){ var del=document.createElement('button'); del.textContent='삭제'; del.style.marginLeft='12px';
+        del.onclick=function(){ var arr=load(); arr.splice(idx,1); save(arr); render(); }; p.appendChild(del); }
+      a.appendChild(p); tile.before(a);
+    });
+  }
+  if(admin){ tile.style.display='flex';
+    tile.onclick=function(){
+      var u=prompt('기사·유튜브 링크'); if(!u) return;
+      var ti=prompt('제목'); if(!ti) return;
+      var th=prompt('썸네일 이미지 주소 (유튜브는 비워도 자동)','')||'';
+      var arr=load(); arr.push({url:u,title:ti,thumb:th}); save(arr); render();
+      alert('이 브라우저에 저장됐어요. 새로고침해도 남아요.\n다른 방문자에게 보이게 하려면 구름이에게 링크를 보내 실제 사이트에 올려달라고 하세요.');
+    };
+  }
+  render();
+})();
+</script>
+</body>
 </html>
