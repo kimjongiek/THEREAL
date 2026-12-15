@@ -363,7 +363,7 @@ nav.pc .item:hover::after,nav.pc>a:hover::after{transform:translate(-50%,-50%) s
 nav.pc .drop{background:rgba(20,20,20,.55);border:1px solid rgba(255,255,255,.2);border-radius:24px;backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 50px rgba(0,0,0,.45);transform-origin:top center}
 nav.pc .item:hover .drop{animation:glassPop .45s cubic-bezier(.2,1.4,.3,1)}
 @keyframes glassPop{0%{transform:scale(.6,.4);opacity:0;border-radius:60px}60%{transform:scale(1.04,1.06);opacity:1}100%{transform:scale(1)}}
-</style><!-- glassCenterDrop --></head>
+</style><!-- glassCenterDrop --><style>nav.pc{position:fixed;left:50%;transform:translateX(-50%);transition:all .5s}nav.pc a{transition:all .5s}</style><script>document.addEventListener('click',e=>{let n=document.querySelector('nav.pc');if(n&&e.target.closest('nav.pc'))n.classList.toggle('open')})</script></head>
 <body>
 
 <header>
