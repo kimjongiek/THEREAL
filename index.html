@@ -391,6 +391,22 @@ body[data-motion="on"] .motion-mode i{background:var(--accent);
   letter-spacing:.06em;color:var(--fg);font-variant-numeric:tabular-nums;
   transition:color var(--dur) var(--ease)}
 body[data-motion="off"] .motion-value{color:var(--muted)}
+
+@media (min-width:901px){
+  /* PC: switches sit on the hero photo — LED near LED wall (right), 3D near Jimmy jib */
+  .bottom-controls{left:0;right:0;top:0;bottom:auto;transform:none;width:100%;height:0;pointer-events:none}
+  .power,.motion{position:fixed;pointer-events:auto;min-height:32px;padding:5px 7px;gap:0;
+    background:rgba(9,10,12,.72);border:1px solid rgba(244,242,238,.28);border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45)}
+  .power{left:86.5%;top:39%}
+  .motion{left:55.5%;top:47%;width:auto}
+  .power-label,.power-state,.switch-track .sw-on,.switch-track .sw-off,
+  .motion-label,.range-cap,.motion-range,.motion-value{display:none !important}
+  .switch-track{width:56px;height:32px}
+  .switch-knob{width:24px;height:24px}
+  body[data-power="on"] .switch-knob{transform:translateX(24px)}
+  .motion-switch{width:56px;height:32px}
+}
 @media (max-width:900px){
   /* smartphone: theme link hidden; only two small on/off switches, left/right, no text */
   a[href="themes/text-motion/index.html"]{display:none !important}
