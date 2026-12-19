@@ -1227,8 +1227,6 @@ a{color:#fff}
     </div>
 </section>
 
-<p class="hint"><b>포인트와 메뉴</b>에 마우스를 올리면 그 부분이 밝아져요<br><b>전원 스위치</b>를 켜면 LED 무대와 모니터 화면이 켜지고<br>사람에 마우스를 올리면 몸만 랜턴처럼 밝아져요</p>
-
 <div class="bottom-controls">
   <button class="power" id="powerSwitch" type="button" role="switch" aria-checked="false"
     aria-label="LED 전원 스위치 — 켜면 상시 조명이 꺼지고 LED 무대 조명이 켜집니다">
@@ -2077,7 +2075,7 @@ a{color:#fff}
         "px,0) rotateY(" + (x * (small ? 3.2 : 6.5)).toFixed(2) +
         "deg) rotateX(" + (-y * (small ? 2 : 3.6)).toFixed(2) + "deg)";
       /* top nav + menu labels stay fixed: no transform written */
-      hintEl.style.transform = "translate3d(" + (x * 15).toFixed(1) + "px," +
+      if(hintEl) hintEl.style.transform = "translate3d(" + (x * 15).toFixed(1) + "px," +
         (y * 9).toFixed(1) + "px,0)";
       fgEl.style.transform = "translate3d(" + (x * 22).toFixed(1) + "px," +
         (y * 14).toFixed(1) + "px,0)";
@@ -2237,7 +2235,6 @@ a{color:#fff}
 })();
 </script>
 <script>document.getElementById('contactForm')?.addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this);fetch('https://formsubmit.co/ajax/kimjongik@kakao.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:f.get('name'),type:f.get('type'),message:f.get('message'),_subject:'[THE REAL] 프로젝트 문의 - '+f.get('name'),_template:'table',_captcha:'false'})}).then(function(r){alert(r.ok?'메일을 전송했습니다.':'전송에 실패했습니다. kimjongik@kakao.com 으로 보내주세요.');}).catch(function(){alert('전송에 실패했습니다.');});});</script>
-<a href="themes/text-motion/index.html" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:rgba(10,10,12,.85);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.35)">테마: XR스튜디오 · 텍스트모션으로 보기</a>
 <script>
 /* CAREERS realtime NAVER map viewer: Naver tiles, mouse drag / wheel zoom / touch */
 (function(){
