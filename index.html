@@ -2018,7 +2018,7 @@ a{color:#fff}
 
     function syncModeText(){
       motionMode.textContent = !motionOn ? "꺼짐"
-        : mode === "pointer" ? (touching ? "터치 따라가기" : "마우스 따라가기")
+        : mode === "gyro" ? "자이로 따라가기" : mode === "pointer" ? (touching ? "터치 따라가기" : "마우스 따라가기")
         : "카메라 자동 무빙";
     }
     function syncMotionUI(){
@@ -2118,7 +2118,7 @@ a{color:#fff}
         factor = factorTarget; blend = blendTarget;
       }
       applyCamera();
-      if ((motionOn && !modalOpen && mode === "auto") || !settled)
+      if ((motionOn && !modalOpen && (mode === "auto" || mode === "gyro")) || !settled)
         raf = requestAnimationFrame(tick);
       else last = 0;
     }
@@ -2175,7 +2175,8 @@ a{color:#fff}
       if (!touching) return;
       touching = false;
       lastTouch = Date.now();
-      toAuto();
+      if (gyroOn && motionOn){ mode = "gyro"; syncModeText(); kick(); }
+      else toAuto();
     }
     window.addEventListener("pointerup", endTouch, {passive:true});
     window.addEventListener("pointercancel", endTouch, {passive:true});
@@ -2196,9 +2197,31 @@ a{color:#fff}
       if (!document.hidden) kick();
     });
 
+    /* smartphone gyro: 3D switch tap asks DeviceOrientation
+       permission (iOS), tilt drives the same camera spring;
+       touch drag still overrides, release returns to gyro */
+    var gyroOn = false, gyroBase = null;
+    function onGyro(e){
+      if (!gyroOn || !motionOn || touching || e.gamma == null) return;
+      if (!gyroBase) gyroBase = {g:e.gamma, b:e.beta};
+      mode = "gyro";
+      tx = clamp((e.gamma - gyroBase.g) / 28, -.5, .5);
+      ty = clamp((e.beta - gyroBase.b) / 28, -.5, .5);
+      syncModeText(); kick();
+    }
+    function startGyro(){
+      if (!window.DeviceOrientationEvent) return;
+      var go = function(){ gyroOn = true; gyroBase = null;
+        window.addEventListener("deviceorientation", onGyro, {passive:true}); };
+      if (typeof DeviceOrientationEvent.requestPermission === "function")
+        DeviceOrientationEvent.requestPermission().then(function(r){
+          if (r === "granted") go(); }).catch(function(){});
+      else go();
+    }
     motionSwitch.addEventListener("click", function(){
       motionOn = !motionOn;
-      if (motionOn) mode = "auto"; /* demo the pan; next move takes over */
+      if (motionOn){ mode = "auto"; startGyro(); }
+      else gyroOn = false;
       syncMotionUI();
       kick();
     });
