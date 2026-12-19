@@ -395,14 +395,16 @@ body[data-motion="off"] .motion-value{color:var(--muted)}
   /* smartphone: theme link hidden; only two small on/off switches, left/right, no text */
   a[href="themes/text-motion/index.html"]{display:none !important}
   .bottom-controls{flex-direction:row;align-items:center;justify-content:space-between;
-    width:calc(100vw - 24px);max-width:400px;gap:12px;
+    width:min(220px,calc(100vw - 24px));gap:12px;padding:6px 14px;border-radius:999px;
+    background:rgba(9,10,12,.88);border:1px solid rgba(244,242,238,.22);
+    box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(244,242,238,.08);
     bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .power{justify-content:center;gap:0;min-height:44px;padding:6px 8px}
+  .power{justify-content:center;gap:0;min-height:32px;padding:0;background:transparent;border:0;box-shadow:none}
   .power-label,.power-state,.switch-track .sw-on,.switch-track .sw-off{display:none !important}
   .switch-track{width:56px;height:32px}
   .switch-knob{width:24px;height:24px}
   body[data-power="on"] .switch-knob{transform:translateX(24px)}
-  .motion{width:auto;min-height:44px;padding:6px 8px;gap:0}
+  .motion{width:auto;min-height:32px;padding:0;gap:0;background:transparent;border:0;box-shadow:none}
   .motion-label,.range-cap,.motion-range,.motion-value{display:none !important}
   .motion-switch{width:56px;height:32px}
 }
