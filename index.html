@@ -1100,7 +1100,7 @@ a{color:#fff}
  iframe,.map,.naver-map,[class*="map"]{max-width:100%!important}
 }
 </style></head>
-<body data-power="off" data-motion="on">
+<body data-power="off" data-motion="off">
 
 <!-- ===== studio photo (user's two images, as-is): switch OFF =
      LED set photo, house/top lights on and bright, LED wall off;
@@ -1240,16 +1240,15 @@ a{color:#fff}
     <span class="power-state" aria-hidden="true"><i></i><span class="off-label">LED OFF · 상시 조명</span><span class="on-label">LED ON · 무대 조명</span></span>
   </button>
 
-  <!-- 3D camera motion: switch + intensity bar. Starts in slow
-       left-right camera pan; mouse over the stage takes over,
-       mouse leaving returns to the pan. It starts ON at load:
-       switch checked, auto camera move running immediately. -->
+  <!-- 3D camera motion: switch + intensity bar. Starts OFF at
+       load (JK 2026-12-19): no auto pan / gyro until the user
+       turns the switch on. -->
   <div class="motion" role="group" aria-label="3D 움직임 컨트롤">
     <span class="motion-label">
       <strong>3D 카메라</strong>
-      <span class="motion-mode"><i aria-hidden="true"></i><span id="motionMode">카메라 자동 무빙</span></span>
+      <span class="motion-mode"><i aria-hidden="true"></i><span id="motionMode">꺼짐</span></span>
     </span>
-    <button class="motion-switch" id="motionSwitch" type="button" role="switch" aria-checked="true"
+    <button class="motion-switch" id="motionSwitch" type="button" role="switch" aria-checked="false"
       aria-label="3D 움직임 스위치 — 켜면 배경이 카메라처럼 좌우로 움직이고, 마우스를 올리면 마우스를 따라갑니다">
       <span class="motion-track" aria-hidden="true">
         <span class="motion-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg></span>
@@ -2000,7 +1999,7 @@ a{color:#fff}
     var motionMode = document.getElementById("motionMode");
     var controls = document.querySelector(".bottom-controls");
 
-    var motionOn = true;               /* starts ON: auto pan at load */
+    var motionOn = false;              /* starts OFF: user turns gyro/3D on */
     var mode = "auto";                 /* "auto" pan | "pointer" */
     var tx = 0, ty = 0;                /* pointer target */
     var cx = 0, cy = 0, vx = 0, vy = 0;/* spring position/velocity */
