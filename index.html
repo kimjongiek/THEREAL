@@ -392,18 +392,19 @@ body[data-motion="on"] .motion-mode i{background:var(--accent);
   transition:color var(--dur) var(--ease)}
 body[data-motion="off"] .motion-value{color:var(--muted)}
 @media (max-width:900px){
-  .bottom-controls{flex-direction:column;align-items:stretch;
-    width:min(400px,calc(100vw - 24px));
+  /* smartphone: theme link hidden; only two small on/off switches, left/right, no text */
+  a[href="themes/text-motion/index.html"]{display:none !important}
+  .bottom-controls{flex-direction:row;align-items:center;justify-content:space-between;
+    width:calc(100vw - 24px);max-width:400px;gap:12px;
     bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .power{justify-content:center;gap:11px;min-height:52px;padding:8px 14px}
-  .motion{width:auto;min-height:52px;padding:6px 14px 6px 18px}
-}
-@media (max-width:560px){
-  .power-state{display:none}
-  .power-label{font-size:13px;letter-spacing:.16em}
-  .motion{gap:8px;padding:6px 12px 6px 16px}
-  .motion-range{min-width:56px}
-  .motion-value{width:44px;font-size:15px}
+  .power{justify-content:center;gap:0;min-height:44px;padding:6px 8px}
+  .power-label,.power-state,.switch-track .sw-on,.switch-track .sw-off{display:none !important}
+  .switch-track{width:56px;height:32px}
+  .switch-knob{width:24px;height:24px}
+  body[data-power="on"] .switch-knob{transform:translateX(24px)}
+  .motion{width:auto;min-height:44px;padding:6px 8px;gap:0}
+  .motion-label,.range-cap,.motion-range,.motion-value{display:none !important}
+  .motion-switch{width:56px;height:32px}
 }
 
 /* ===== point callouts: fixed menu labels =====
